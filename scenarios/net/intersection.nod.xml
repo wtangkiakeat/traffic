@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One four-way signalized intersection. Legs are 150 m so a queue has room to form
+     without reaching the network edge, which would hide demand as insertion backlog. -->
+<nodes>
+    <node id="C" x="0.0"   y="0.0"    type="traffic_light" tlType="static" tl="C"/>
+    <node id="N" x="0.0"   y="150.0"  type="priority"/>
+    <node id="S" x="0.0"   y="-150.0" type="priority"/>
+    <node id="E" x="150.0" y="0.0"    type="priority"/>
+    <node id="W" x="-150.0" y="0.0"   type="priority"/>
+</nodes>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Two vehicle lanes per direction at 13.89 m/s, which is 50 km/h.
+     Edge ids read as origin-to-destination, so N2C is the southbound approach
+     arriving from the north and C2N is the northbound exit. -->
+<edges>
+    <edge id="N2C" from="N" to="C" numLanes="2" speed="13.89"/>
+    <edge id="C2N" from="C" to="N" numLanes="2" speed="13.89"/>
+
+    <edge id="S2C" from="S" to="C" numLanes="2" speed="13.89"/>
+    <edge id="C2S" from="C" to="S" numLanes="2" speed="13.89"/>
+
+    <edge id="E2C" from="E" to="C" numLanes="2" speed="13.89"/>
+    <edge id="C2E" from="C" to="E" numLanes="2" speed="13.89"/>
+
+    <edge id="W2C" from="W" to="C" numLanes="2" speed="13.89"/>
+    <edge id="C2W" from="C" to="W" numLanes="2" speed="13.89"/>
+</edges>

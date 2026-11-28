@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The feature demonstration scenario. Deterministic and committed, so every
+  controller sees exactly the same traffic, the same bus, the same ambulance and
+  the same pedestrians.
+
+  It contains four things the MVP scenarios do not:
+    a bus on the east-west axis with a published schedule,
+    an ambulance arriving from the south at a known time,
+    pedestrians crossing the north leg,
+    and ordinary car traffic to make the intersection busy enough to matter.
+
+  Walking from N2C to C2N is how a pedestrian is forced across the crossing. Those
+  are the two directional edges of the north leg, so their sidewalks are on opposite
+  sides of the road, and the only way between them is the marked crossing.
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <vType id="car" vClass="passenger" color="1,1,0"/>
+
+    <vType id="bus" vClass="bus" length="12.0" color="0,0.6,1" guiShape="bus"/>
+
+    <!-- vClass emergency is what marks this as an ambulance to SUMO. The bluelight
+         device lets it move through queues, which is the behaviour we want once the
+         supervisor has actually given it a green. -->
+    <vType id="ambulance" vClass="emergency" length="6.5" color="1,0,0" guiShape="emergency">
+        <param key="has.bluelight.device" value="true"/>
+    </vType>
+
+    <route id="ns_through" edges="N2C C2S"/>
+    <route id="sn_through" edges="S2C C2N"/>
+    <route id="ew_through" edges="W2C C2E"/>
+    <route id="we_through" edges="E2C C2W"/>
+    <route id="ns_right"   edges="N2C C2W"/>
+    <route id="ew_right"   edges="W2C C2S"/>
+
+    <!-- Ordinary traffic. The north-south axis carries more than east-west, so the
+         intersection has a busy direction and a quiet one. -->
+    <flow id="car_ns" type="car" route="ns_through" begin="0" end="900" period="6"/>
+    <flow id="car_sn" type="car" route="sn_through" begin="0" end="900" period="7"/>
+    <flow id="car_ew" type="car" route="ew_through" begin="0" end="900" period="12"/>
+    <flow id="car_we" type="car" route="we_through" begin="0" end="900" period="13"/>
+    <flow id="car_nr" type="car" route="ns_right"   begin="0" end="900" period="25"/>
+    <flow id="car_er" type="car" route="ew_right"   begin="0" end="900" period="25"/>
+
+    <!-- Pedestrians crossing the north leg, one every 45 s.
+         This block sits here, and not at the end of the file, because SUMO requires
+         a route file sorted by departure time. Out of order it is silently dropped
+         with only a warning, and the scenario then runs with no pedestrians at all.
+
+         The trip runs from E2C to C2W, which are the sidewalks on the north-east and
+         north-west corners. The marked crossing is the only short path between them,
+         about 13 m against a 300 m detour around the north end of the leg, so the
+         router sends pedestrians over the crossing.
+
+         An earlier version used N2C to C2N. Both of those sidewalks meet again at the
+         north end of the leg, so every pedestrian took that free unsignalized detour,
+         none ever reached the junction, and the crossing was never used. -->
+    <personFlow id="ped" begin="30" end="900" period="45">
+        <personTrip from="E2C" to="C2W"/>
+    </personFlow>
+
+    <!-- Two buses eastbound. The first runs to time. The second departs late on
+         purpose, so the two together show that priority is conditioned on lateness
+         and not simply granted to anything shaped like a bus.
+         Scheduled arrival times at the stop line are in scripts/bus_schedule.py. -->
+    <vehicle id="bus_on_time" type="bus" route="ew_through" depart="120"/>
+    <vehicle id="bus_late"    type="bus" route="ew_through" depart="470"/>
+
+    <!-- Two ambulances, on purpose. The first approaches from the south on the busy
+         axis, which is green most of the time, so it usually needs no preemption and
+         shows that a request is not automatically an interruption. The second
+         approaches from the east on the minor axis, which is red most of the time,
+         so it shows preemption actually happening.
+         A third arrives later still. Three are here, spread across the run, because
+         whether any single one meets a red depends on where it lands in the cycle,
+         and that alignment shifts whenever the timing changes. Spreading them keeps
+         the demonstration meaningful without hand-tuning a departure time to the
+         current phase plan. -->
+    <vehicle id="ambulance_1" type="ambulance" route="sn_through" depart="660"/>
+    <vehicle id="ambulance_2" type="ambulance" route="we_through" depart="760"/>
+    <vehicle id="ambulance_3" type="ambulance" route="we_through" depart="818"/>
+
+</routes>

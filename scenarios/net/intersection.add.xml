@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Signal programs and detectors for the junction "C".
+
+  SIGNAL STATE STRING, 17 characters. Read scenarios/net/README.md or src/phases.py
+  for the authoritative map. Summary:
+
+    index  0  1  2  3 | 4  5  6  7 | 8  9 10 11 | 12 13 14 15 | 16
+    appr.  N2C (from N)| E2C (from E)| S2C (from S)| W2C (from W)| crossing
+    move.  R  T  T  L | R  T  T  L | R  T  T  L | R  T  T  L  | north leg
+
+  R is a right turn, T a through movement, L a left turn. Left turns are permissive,
+  written as lowercase g, so they yield to the opposing through movement. Index 4 and
+  index 15 are also permissive, because both enter edge C2N and therefore cross the
+  pedestrian crossing. Index 16 is the crossing, and SUMO places crossings at the
+  last indices, which is why this string must never be reordered.
+
+  TIMING, computed and not chosen. Approach speed is 13.89 m/s, which is 31.07 mph.
+    Yellow        ITE kinematic equation, Y = t + 1.47v / (2(a + 32.2g)) with
+                  t = 1.0 s, a = 10 ft/s2, g = 0, giving 3.28 s. Implemented as 4 s,
+                  inside the MUTCD range of 3 to 6 s.
+    Red clearance R = (W + Lv) / 1.47v with W = 20.80 m, the measured through path
+                  inside the junction, and Lv = 20 ft, giving 1.93 s. Implemented as
+                  2 s, under the MUTCD maximum of 6 s.
+    Min green     10 s, inside the FHWA driver expectancy range of 7 to 15 s for an
+                  arterial at 40 mph or less.
+    Max green     50 s.
+    Walk          7 s, the MUTCD minimum.
+    Ped clearance Crossing is 12.80 m, which is 42.0 ft. At the MUTCD walking speed
+                  of 3.5 ft/s that is 12.0 s, implemented as the first 12 s of the
+                  east-west green that follows the walk interval. The 4 s yellow plus
+                  2 s all-red after it exceed the 3 s buffer the MUTCD requires before
+                  a conflicting movement is released.
+-->
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+
+    <!-- Fixed-time plan. The crossing is never served, so this is the MVP program
+         while pedestrian demand is zero. It is also the sensor-failure fallback,
+         because gap-based actuation needs the detector data that just failed. -->
+    <tlLogic id="C" programID="fixed" type="static" offset="0">
+        <phase duration="30" state="GGGgrrrrGGGgrrrrr" name="ns_green"/>
+        <phase duration="4"  state="yyyyrrrryyyyrrrrr" name="ns_yellow"/>
+        <phase duration="2"  state="rrrrrrrrrrrrrrrrr" name="all_red_1"/>
+        <phase duration="30" state="rrrrgGGgrrrrGGGgr" name="ew_green"/>
+        <phase duration="4"  state="rrrryyyyrrrryyyyr" name="ew_yellow"/>
+        <phase duration="2"  state="rrrrrrrrrrrrrrrrr" name="all_red_2"/>
+    </tlLogic>
+
+    <!-- Fixed-time plan that serves the crossing every cycle, which is pedestrian
+         recall in FHWA terms. Used from the strong version onward, when pedestrian
+         demand is switched on. The cycle length matches the fixed program at 72 s,
+         so the two remain comparable. -->
+    <tlLogic id="C" programID="fixed_ped" type="static" offset="0">
+        <phase duration="30" state="GGGgrrrrGGGgrrrrr" name="ns_green"/>
+        <phase duration="4"  state="yyyyrrrryyyyrrrrr" name="ns_yellow"/>
+        <phase duration="2"  state="rrrrrrrrrrrrrrrrr" name="all_red_1"/>
+        <phase duration="7"  state="rrrrgGGgrrrrGGGgG" name="ew_green_walk"/>
+        <phase duration="23" state="rrrrgGGgrrrrGGGgr" name="ew_green_ped_clear"/>
+        <phase duration="4"  state="rrrryyyyrrrryyyyr" name="ew_yellow"/>
+        <phase duration="2"  state="rrrrrrrrrrrrrrrrr" name="all_red_2"/>
+    </tlLogic>
+
+    <!-- Gap-based actuated plan. Both minDur and maxDur are set explicitly on every
+         green, because maxDur silently defaults to duration when minDur is left out,
+         which produces a program that cannot extend anything and is a fixed timer
+         wearing an actuated label.
+
+         The gap parameters below are the SUMO defaults, written out so M4 can tune
+         them and see what changed. Tune on the calibration scenarios only. -->
+    <tlLogic id="C" programID="actuated" type="actuated" offset="0">
+        <param key="max-gap" value="3.0"/>
+        <param key="detector-gap" value="2.0"/>
+        <param key="passing-time" value="2.0"/>
+        <param key="show-detectors" value="true"/>
+        <phase duration="50" minDur="10" maxDur="50" state="GGGgrrrrGGGgrrrrr" name="ns_green"/>
+        <phase duration="4"  state="yyyyrrrryyyyrrrrr" name="ns_yellow"/>
+        <phase duration="2"  state="rrrrrrrrrrrrrrrrr" name="all_red_1"/>
+        <phase duration="50" minDur="10" maxDur="50" state="rrrrgGGgrrrrGGGgr" name="ew_green"/>
+        <phase duration="4"  state="rrrryyyyrrrryyyyr" name="ew_yellow"/>
+        <phase duration="2"  state="rrrrrrrrrrrrrrrrr" name="all_red_2"/>
+    </tlLogic>
+
+    <!-- Lane-area detectors covering the last 100 m of every approach lane.
+         These are the observation for every controller, including the baselines,
+         so no arm sees the intersection differently. Lane index 0 on each approach
+         is the sidewalk that netconvert guessed, so the vehicle lanes are 1 and 2.
+         Lane 1 is the rightmost vehicle lane and carries right turns plus through
+         traffic. Lane 2 is the leftmost and carries through traffic plus left turns. -->
+    <laneAreaDetector id="det_N2C_1" lane="N2C_1" pos="39.60" endPos="139.60" friendlyPos="true" file="NUL"/>
+    <laneAreaDetector id="det_N2C_2" lane="N2C_2" pos="39.60" endPos="139.60" friendlyPos="true" file="NUL"/>
+    <laneAreaDetector id="det_E2C_1" lane="E2C_1" pos="39.60" endPos="139.60" friendlyPos="true" file="NUL"/>
+    <laneAreaDetector id="det_E2C_2" lane="E2C_2" pos="39.60" endPos="139.60" friendlyPos="true" file="NUL"/>
+    <laneAreaDetector id="det_S2C_1" lane="S2C_1" pos="39.60" endPos="139.60" friendlyPos="true" file="NUL"/>
+    <laneAreaDetector id="det_S2C_2" lane="S2C_2" pos="39.60" endPos="139.60" friendlyPos="true" file="NUL"/>
+    <laneAreaDetector id="det_W2C_1" lane="W2C_1" pos="39.60" endPos="139.60" friendlyPos="true" file="NUL"/>
+    <laneAreaDetector id="det_W2C_2" lane="W2C_2" pos="39.60" endPos="139.60" friendlyPos="true" file="NUL"/>
+
+</additional>

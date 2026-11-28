@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One marked crossing, on the north leg, across the N-S roadway.
+     Pedestrians using it walk east to west, so the crossing conflicts with
+     north-south vehicle movements and is compatible with the east-west green.
+
+     This crossing exists in the network from M1 onward even though pedestrian
+     demand stays at zero until the strong version. The reason is that SUMO gives
+     pedestrian crossings the last link indices in the signal state string, so
+     adding a crossing later lengthens that string and invalidates every result
+     measured before it. The network supports pedestrians now. The demand arrives later. -->
+<connections>
+    <crossing node="C" edges="N2C C2N" priority="true" width="4.0"/>
+</connections>
