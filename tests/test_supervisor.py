@@ -232,6 +232,12 @@ check("no pedestrian call means no walk interval", "ew_green_walk" not in names)
 check("the east-west green is still served", "ew_green" in names)
 
 
+for healthy in (False, True):
+    sup = SafetySupervisor()
+    drive(sup, 14, ActionRequest.HOLD, healthy=healthy)
+    check("controller decision availability follows sensor health %s" % healthy,
+          sup.will_honour_controller(obs(healthy=healthy)) is healthy)
+
 print("=" * 64)
 for name in PASSED:
     print("  pass  %s" % name)

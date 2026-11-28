@@ -1,0 +1,92 @@
+{
+  "verified": true,
+  "status": "complete",
+  "mode": "held_out",
+  "runs": 160,
+  "deterministic_repeats": 3,
+  "route_files_checked": 120,
+  "source_sha256": "6e91a4f9f531c4b922f16fb67e2c33de61b65f93b27a3fe0acb463635ab783f8",
+  "policy_sha256": "a832a3345cd2e8c86c90539484ab39e7a7a4408cc4a472a3f874d91d706bdc01",
+  "training_metadata_sha256": "a447974497497e9a30f5dc3293c181291000df9f75960ddd12c05be456cfb9f2",
+  "sumo_version": "SUMO 1.28.0",
+  "dqn_minus_max_pressure": {
+    "balanced": {
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "mean_delta_seconds": 3.9560000000000004,
+      "min_delta_seconds": 3.2699999999999996,
+      "max_delta_seconds": 4.850000000000001,
+      "dqn_lower_delay_seeds": 0
+    },
+    "heavy": {
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "mean_delta_seconds": 15.822000000000003,
+      "min_delta_seconds": 7.050000000000004,
+      "max_delta_seconds": 32.46,
+      "dqn_lower_delay_seeds": 0
+    },
+    "side_road": {
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "mean_delta_seconds": 5.789,
+      "min_delta_seconds": 1.8099999999999987,
+      "max_delta_seconds": 19.02,
+      "dqn_lower_delay_seeds": 0
+    },
+    "uneven": {
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110
+      ],
+      "mean_delta_seconds": 2.1689999999999996,
+      "min_delta_seconds": 1.1399999999999988,
+      "max_delta_seconds": 5.630000000000001,
+      "dqn_lower_delay_seeds": 0
+    }
+  },
+  "limits": [
+    "one training seed",
+    "one isolated intersection",
+    "no pedestrians or priority vehicles in training demand",
+    "held-out results must not be used for retuning"
+  ]
+}

@@ -1,67 +1,80 @@
-# Setup
+# Set up the simulator and DQN
 
-Verified on this machine on 2026-11-28. Every statement below was checked by running it, not assumed.
+Use Python 3.12 and install dependencies inside the project virtual environment.
+`requirements.txt` pins the simulator and analysis packages. `requirements-rl.txt`
+adds the packages required for DQN training and evaluation.
 
-## What is installed
+## macOS and Linux
 
-| Thing | Version | Note |
-| --- | --- | --- |
-| Python | 3.14.7 | `C:\Python314\python.exe`. The 3.12 fallback was not needed. |
-| Eclipse SUMO | 1.28.0 | Installed with pip, no system installer and no administrator rights. |
-| libsumo | 1.28.0 | Fast headless stepping, used for training. |
-| traci | 1.28.0 | Socket interface, used for the GUI demo. |
-| sumolib | 1.28.0 | Network parsing in Python. |
-| numpy, pandas, matplotlib | 2.5.5, 3.1.1, 3.11.2 | Metrics and plots. |
-
-The SUMO build reports these features: `Windows-10.0.26100 AMD64 MSVC Release FMI Proj GUI FMT Intl SWIG Parquet Eigen GDAL FFmpeg OSG GL2PS JuPedSim`. GUI and JuPedSim both matter later, the first for the demo and the second as an alternative pedestrian model.
-
-The reinforcement learning packages are deliberately not installed yet. `gymnasium` and `stable-baselines3` pull in PyTorch, which is a large download, and nothing before milestone M6 needs them. Install them at M6 and append to `requirements.txt` then.
-
-## Setting up a second machine
-
-Run these from the project root.
-
-```powershell
-C:\Python314\python.exe -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-rl.txt
+source scripts/env.sh
+python -m pip check
+python tests/test_supervisor.py
+python scripts/demo_features.py
 ```
 
-If pip cannot resolve a wheel on 3.14, use the 3.12 interpreter at `C:\Users\willi\AppData\Local\Programs\Python\Python312\python.exe` instead. It was not necessary here.
+Source `scripts/env.sh` from the project root in every new shell. It locates the
+SUMO pip package and adds the virtual environment and SUMO binaries to `PATH`.
+Headless runs use libsumo. They require no display or local TCP connection.
 
-## Every shell needs SUMO_HOME
+For the GUI on macOS, start XQuartz and use its display:
 
-The pip install puts SUMO inside the virtual environment, so `SUMO_HOME` points there and not at a system directory.
+```sh
+DISPLAY=:0 python scripts/demo_features.py --gui
+```
+
+The GUI uses TraCI over a local socket. Restrictive process sandboxes must allow
+that socket and the XQuartz display. Headless runs use the same supervisor logic.
+
+## Windows PowerShell
 
 ```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-rl.txt
 . .\scripts\env.ps1
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe tests\test_supervisor.py
+.\.venv\Scripts\python.exe scripts\demo_features.py
 ```
 
-That script sets `SUMO_HOME`, adds the SUMO binaries to `PATH`, and prints the version so you know it worked. Run it in every new shell. The Python tools under `$SUMO_HOME\tools`, including `randomTrips.py`, fail without it.
+## Complete the study
 
-## M0 definition of done, and the evidence
+After setting the environment, run:
 
-M0 is complete. The checks that prove it:
-
-1. `sumo --version` reports Eclipse SUMO 1.28.0.
-2. `netgenerate` built a throwaway 3 by 3 grid with guessed traffic lights.
-3. `randomTrips.py` generated and validated routes with `--seed 42`.
-4. `sumo` ran 900 seconds of that scenario and wrote `scratch/tripinfo.xml` with 362 records, plus `scratch/stats.xml`.
-5. `statistic-output` reports `teleports total="0"`, which confirms `--time-to-teleport -1` is doing its job.
-
-Everything in `scratch/` is throwaway and git-ignores itself. The real network arrives at M1 under `scenarios/net/`.
-
-## Measured simulation rate
-
-Stepping the smoke scenario through libsumo, with about 360 vehicles on a congested grid:
-
-```
-1000 simulated seconds took 0.45 s wall clock
-ratio: 2228 x faster than real time
-estimated for 20000 simulated s per episode: 9.0 s
+```sh
+python scripts/run_m7.py --jobs 2
+python scripts/run_m7.py --verify-only --out-dir results/m7
 ```
 
-Read that carefully before planning the training budget. It measures the simulator stepping alone, with no TraCI round trips, no observation building, and no policy inference. The training loop will be slower, and by how much is the number to measure at M6. What this does establish is that the simulator is not the bottleneck, so an episode count in the hundreds is affordable on this CPU.
+On Windows, replace `python` with `.\.venv\Scripts\python.exe`.
+The default study saves its own five models, training logs, episode ledgers, report,
+and comparison figure under `results/m7`. A changed protocol or executable source
+requires a fresh output directory. Existing valid models and rows can resume an
+interrupted run with the same inputs.
 
-## One warning about this folder
+For the shorter smoke flow used in CI:
 
-The project sits inside OneDrive, and `.venv` contains thousands of small files that OneDrive will try to sync. It is git-ignored but not sync-ignored. Either exclude `.venv` in the OneDrive settings, or move the virtual environment outside the OneDrive tree and keep only the source here. Leaving it as is will work and will waste bandwidth.
+```sh
+python scripts/run_m7.py --smoke --out-dir scratch/m7_smoke --jobs 2
+python scripts/run_m7.py --verify-only --out-dir scratch/m7_smoke
+```
+
+Read [M7_GUIDE.md](M7_GUIDE.md) for the frozen experiment and result interpretation.
+The verifier detects smoke mode from saved evidence. It does not train or simulate
+when `--verify-only` is selected.
+
+## Train one model
+
+```sh
+python scripts/train_dqn.py --timesteps 100000 --tag local --seed 0
+python scripts/verify_project.py --policy results/local_policy --out-dir scratch/local_verification
+```
+
+Training preserves existing outputs. Use a fresh tag for a new run. The training
+metadata records the precise source and input hashes; code changes can require a
+fresh model for current-source verification. Historical M6 artifacts stay intact.
+
+The GitHub Actions workflow is configured for the behavioral checks and M7 smoke
+flow. Local verification does not prove that the hosted workflow has run.

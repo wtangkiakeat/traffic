@@ -18,8 +18,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 RESULTS = "results"
-TRAINING = os.path.join(RESULTS, "training_dqn.csv")
-EPISODES = os.path.join(RESULTS, "episodes.csv")
+TRAINING = os.path.join(RESULTS, "training_m6.csv")
+EPISODES = os.path.join(RESULTS, "m6", "episodes.csv")
 APPROACHES = ("N2C", "E2C", "S2C", "W2C")
 
 
@@ -71,7 +71,7 @@ def reward_terms(rows):
                   [float(r[key]) for r in rows], label=label, linewidth=1.2, color=colour)
     axis.set_xlabel("episode")
     axis.set_ylabel("penalty contribution")
-    axis.set_title("Reward terms, logged separately. A flat term never changed a decision.")
+    axis.set_title("Reward terms, logged separately. Costs summed per simulated second.")
     axis.legend()
     axis.grid(alpha=0.3)
     fig.tight_layout()
@@ -129,6 +129,8 @@ def main():
         written.append(approach_waits(episodes))
     else:
         print("no %s yet, skipping the results plot" % EPISODES)
+    if len(written) != 3:
+        raise SystemExit("missing input CSVs; train and verify the project first")
     for path in written:
         print("wrote %s" % path)
 

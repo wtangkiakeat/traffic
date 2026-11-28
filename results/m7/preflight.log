@@ -1,0 +1,494 @@
+Using libsumo as traci as requested by environment variable.
+PASS checkpoint hash, learning updates, training inputs, and seed isolation
+PASS all 120 route files match the generator
+PASS tests/test_artifacts.py
+PASS tests/test_env.py
+PASS tests/test_m7.py
+PASS tests/test_metrics.py
+PASS tests/test_runner.py
+PASS tests/test_supervisor.py
+PASS tests/test_table.py
+PASS tests/test_training.py
+PASS scripts/verify_m1.py
+PASS scripts/demo_features.py
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (2ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/balanced.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3649.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.32s
+ Real time factor: 11438.9
+ UPS: 195043.887147
+Vehicles:
+ Inserted: 1583
+ Running: 0
+ Waiting: 0
+Statistics (avg of 1583):
+ RouteLength: 292.96
+ Speed: 8.58
+ Duration: 39.30
+ WaitingTime: 10.87
+ TimeLoss: 17.38
+ DepartDelay: 0.62
+ DepartDelayWaiting: 0.00
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (2ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/balanced.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3624.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.32s
+ Real time factor: 11219.8
+ UPS: 196191.950464
+Vehicles:
+ Inserted: 1583
+ Running: 0
+ Waiting: 0
+Statistics (avg of 1583):
+ RouteLength: 292.96
+ Speed: 8.79
+ Duration: 40.03
+ WaitingTime: 11.92
+ TimeLoss: 18.11
+ DepartDelay: 0.60
+ DepartDelayWaiting: 0.00
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (2ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/balanced.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3625.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.30s
+ Real time factor: 12043.2
+ UPS: 184501.661130
+Vehicles:
+ Inserted: 1583
+ Running: 0
+ Waiting: 0
+Statistics (avg of 1583):
+ RouteLength: 292.96
+ Speed: 9.01
+ Duration: 35.08
+ WaitingTime: 6.70
+ TimeLoss: 13.14
+ DepartDelay: 0.62
+ DepartDelayWaiting: 0.00
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (2ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/balanced.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3658.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.60s
+ Real time factor: 6096.67
+ UPS: 103876.666667
+Vehicles:
+ Inserted: 1583
+ Running: 0
+ Waiting: 0
+Statistics (avg of 1583):
+ RouteLength: 292.96
+ Speed: 8.60
+ Duration: 39.37
+ WaitingTime: 10.72
+ TimeLoss: 17.43
+ DepartDelay: 0.61
+ DepartDelayWaiting: 0.00
+PASS balanced seed 101, all controllers
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (2ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (0ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/heavy.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3695.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.93s
+ Real time factor: 3981.68
+ UPS: 247517.241379
+Vehicles:
+ Inserted: 3016
+ Running: 0
+ Waiting: 0
+Statistics (avg of 3016):
+ RouteLength: 293.02
+ Speed: 5.71
+ Duration: 76.16
+ WaitingTime: 36.60
+ TimeLoss: 54.24
+ DepartDelay: 1.09
+ DepartDelayWaiting: 0.00
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (1ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/heavy.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3746.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 1.03s
+ Real time factor: 3629.84
+ UPS: 267095.930233
+Vehicles:
+ Inserted: 3016
+ Running: 0
+ Waiting: 0
+Statistics (avg of 3016):
+ RouteLength: 293.02
+ Speed: 5.37
+ Duration: 91.39
+ WaitingTime: 48.89
+ TimeLoss: 69.48
+ DepartDelay: 2.98
+ DepartDelayWaiting: 0.00
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (1ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/heavy.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3648.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.77s
+ Real time factor: 4768.63
+ UPS: 253273.202614
+Vehicles:
+ Inserted: 3016
+ Running: 0
+ Waiting: 0
+Statistics (avg of 3016):
+ RouteLength: 293.02
+ Speed: 5.61
+ Duration: 64.24
+ WaitingTime: 24.48
+ TimeLoss: 42.31
+ DepartDelay: 0.79
+ DepartDelayWaiting: 0.00
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (1ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/heavy.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3744.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 1.35s
+ Real time factor: 2775.39
+ UPS: 210797.627872
+Vehicles:
+ Inserted: 3016
+ Running: 0
+ Waiting: 0
+Statistics (avg of 3016):
+ RouteLength: 293.02
+ Speed: 5.26
+ Duration: 94.28
+ WaitingTime: 51.22
+ TimeLoss: 72.36
+ DepartDelay: 5.35
+ DepartDelayWaiting: 0.00
+PASS heavy seed 101, all controllers
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (1ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/side_road.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3671.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.48s
+ Real time factor: 7600.41
+ UPS: 229569.358178
+Vehicles:
+ Inserted: 1703
+ Running: 0
+ Waiting: 0
+Statistics (avg of 1703):
+ RouteLength: 293.04
+ Speed: 6.54
+ Duration: 65.11
+ WaitingTime: 28.48
+ TimeLoss: 43.20
+ DepartDelay: 0.77
+ DepartDelayWaiting: 0.00
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (1ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/side_road.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3639.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.33s
+ Real time factor: 11060.8
+ UPS: 176884.498480
+Vehicles:
+ Inserted: 1703
+ Running: 0
+ Waiting: 0
+Statistics (avg of 1703):
+ RouteLength: 293.04
+ Speed: 9.74
+ Duration: 34.17
+ WaitingTime: 6.35
+ TimeLoss: 12.26
+ DepartDelay: 0.69
+ DepartDelayWaiting: 0.00
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (1ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/side_road.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3638.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.34s
+ Real time factor: 10575.6
+ UPS: 162037.790698
+Vehicles:
+ Inserted: 1703
+ Running: 0
+ Waiting: 0
+Statistics (avg of 1703):
+ RouteLength: 293.04
+ Speed: 10.02
+ Duration: 32.73
+ WaitingTime: 5.50
+ TimeLoss: 10.82
+ DepartDelay: 0.70
+ DepartDelayWaiting: 0.00
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (2ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (0ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/side_road.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3664.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.60s
+ Real time factor: 6157.98
+ UPS: 104921.008403
+Vehicles:
+ Inserted: 1703
+ Running: 0
+ Waiting: 0
+Statistics (avg of 1703):
+ RouteLength: 293.04
+ Speed: 9.35
+ Duration: 36.66
+ WaitingTime: 8.19
+ TimeLoss: 14.75
+ DepartDelay: 0.72
+ DepartDelayWaiting: 0.00
+PASS side_road seed 101, all controllers
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (1ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/uneven.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3651.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.40s
+ Real time factor: 9196.47
+ UPS: 212654.911839
+Vehicles:
+ Inserted: 1814
+ Running: 0
+ Waiting: 0
+Statistics (avg of 1814):
+ RouteLength: 292.85
+ Speed: 7.66
+ Duration: 46.54
+ WaitingTime: 15.68
+ TimeLoss: 24.64
+ DepartDelay: 0.69
+ DepartDelayWaiting: 0.00
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (1ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/uneven.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3645.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.35s
+ Real time factor: 10414.3
+ UPS: 194037.142857
+Vehicles:
+ Inserted: 1814
+ Running: 0
+ Waiting: 0
+Statistics (avg of 1814):
+ RouteLength: 292.85
+ Speed: 9.10
+ Duration: 37.44
+ WaitingTime: 9.32
+ TimeLoss: 15.52
+ DepartDelay: 0.65
+ DepartDelayWaiting: 0.00
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (1ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/uneven.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3688.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.34s
+ Real time factor: 10847.1
+ UPS: 189364.705882
+Vehicles:
+ Inserted: 1814
+ Running: 0
+ Waiting: 0
+Statistics (avg of 1814):
+ RouteLength: 292.85
+ Speed: 9.09
+ Duration: 35.49
+ WaitingTime: 7.14
+ TimeLoss: 13.59
+ DepartDelay: 0.68
+ DepartDelayWaiting: 0.00
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (1ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/uneven.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3686.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.62s
+ Real time factor: 5945.16
+ UPS: 107298.387097
+Vehicles:
+ Inserted: 1814
+ Running: 0
+ Waiting: 0
+Statistics (avg of 1814):
+ RouteLength: 292.85
+ Speed: 9.15
+ Duration: 36.67
+ WaitingTime: 8.65
+ TimeLoss: 14.75
+ DepartDelay: 0.66
+ DepartDelayWaiting: 0.00
+PASS uneven seed 101, all controllers
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (1ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (0ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/heavy.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3695.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.89s
+ Real time factor: 4133.11
+ UPS: 256930.648770
+Vehicles:
+ Inserted: 3016
+ Running: 0
+ Waiting: 0
+Statistics (avg of 3016):
+ RouteLength: 293.02
+ Speed: 5.71
+ Duration: 76.16
+ WaitingTime: 36.60
+ TimeLoss: 54.24
+ DepartDelay: 1.09
+ DepartDelayWaiting: 0.00
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (2ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/balanced.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3625.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.30s
+ Real time factor: 12003.3
+ UPS: 183890.728477
+Vehicles:
+ Inserted: 1583
+ Running: 0
+ Waiting: 0
+Statistics (avg of 1583):
+ RouteLength: 292.96
+ Speed: 9.01
+ Duration: 35.08
+ WaitingTime: 6.70
+ TimeLoss: 13.14
+ DepartDelay: 0.62
+ DepartDelayWaiting: 0.00
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (1ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scenarios/routes/balanced.seed101.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 3658.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.63s
+ Real time factor: 5843.45
+ UPS: 99562.300319
+Vehicles:
+ Inserted: 1583
+ Running: 0
+ Waiting: 0
+Statistics (avg of 1583):
+ RouteLength: 292.96
+ Speed: 8.60
+ Duration: 39.37
+ WaitingTime: 10.72
+ TimeLoss: 17.43
+ DepartDelay: 0.61
+ DepartDelayWaiting: 0.00
+PASS scripts/make_table.py --episodes results/m7/preflight/episodes.csv --out results/m7/preflight/results_table.md --allow-partial
+VERIFIED 16 runs and 3 deterministic repeats. Evidence in results/m7/preflight

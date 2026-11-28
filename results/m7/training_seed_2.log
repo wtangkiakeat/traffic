@@ -1,0 +1,251 @@
+Using libsumo as traci as requested by environment variable.
+training scenarios balanced, heavy, side_road, uneven; route seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]; learner seed 2
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 1 balanced seed 1, 415 decisions, 3634 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 2 heavy seed 1, 452 decisions, 3737 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 3 side_road seed 1, 425 decisions, 3717 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 4 uneven seed 1, 435 decisions, 3644 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 5 balanced seed 2, 456 decisions, 3625 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 6 heavy seed 2, 477 decisions, 3671 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 7 side_road seed 2, 445 decisions, 3701 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 8 uneven seed 2, 497 decisions, 3662 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 9 balanced seed 3, 489 decisions, 3648 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 10 heavy seed 3, 498 decisions, 3816 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 11 side_road seed 3, 547 decisions, 3777 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 12 uneven seed 3, 529 decisions, 3703 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 13 balanced seed 4, 503 decisions, 3632 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 14 heavy seed 4, 520 decisions, 3717 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 15 side_road seed 4, 561 decisions, 3664 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 16 uneven seed 4, 554 decisions, 3687 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 17 balanced seed 5, 588 decisions, 3650 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 18 heavy seed 5, 624 decisions, 3758 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 19 side_road seed 5, 603 decisions, 3801 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 20 uneven seed 5, 601 decisions, 3640 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 21 balanced seed 6, 588 decisions, 3632 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 22 heavy seed 6, 592 decisions, 3701 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 23 side_road seed 6, 661 decisions, 3804 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 24 uneven seed 6, 671 decisions, 3651 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 25 balanced seed 7, 659 decisions, 3643 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 26 heavy seed 7, 759 decisions, 3686 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 27 side_road seed 7, 780 decisions, 3819 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 28 uneven seed 7, 746 decisions, 3644 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 29 balanced seed 8, 758 decisions, 3651 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 30 heavy seed 8, 894 decisions, 3661 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 31 side_road seed 8, 922 decisions, 3877 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 32 uneven seed 8, 1011 decisions, 3761 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 33 balanced seed 9, 872 decisions, 3646 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 34 heavy seed 9, 1055 decisions, 3741 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 35 side_road seed 9, 901 decisions, 3704 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 36 uneven seed 9, 866 decisions, 3642 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 37 balanced seed 10, 1203 decisions, 3642 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 38 heavy seed 10, 1260 decisions, 3804 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 39 side_road seed 10, 1217 decisions, 3645 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 40 uneven seed 10, 1269 decisions, 3649 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 41 balanced seed 11, 1553 decisions, 3638 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 42 heavy seed 11, 1971 decisions, 3694 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 43 side_road seed 11, 1926 decisions, 3648 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 44 uneven seed 11, 1664 decisions, 3641 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 45 balanced seed 12, 1762 decisions, 3636 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 46 heavy seed 12, 1973 decisions, 3675 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 47 side_road seed 12, 1801 decisions, 3629 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 48 uneven seed 12, 1749 decisions, 3640 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 49 balanced seed 13, 1524 decisions, 3634 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 50 heavy seed 13, 1998 decisions, 3735 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 51 side_road seed 13, 1786 decisions, 3655 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 52 uneven seed 13, 1709 decisions, 3643 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 53 balanced seed 14, 1510 decisions, 3652 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 54 heavy seed 14, 1855 decisions, 3689 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 55 side_road seed 14, 1786 decisions, 3657 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 56 uneven seed 14, 1697 decisions, 3677 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 57 balanced seed 15, 1726 decisions, 3663 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 58 heavy seed 15, 1820 decisions, 3737 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 59 side_road seed 15, 1790 decisions, 3624 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 60 uneven seed 15, 1744 decisions, 3654 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 61 balanced seed 16, 1752 decisions, 3652 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 62 heavy seed 16, 2021 decisions, 3694 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 63 side_road seed 16, 1690 decisions, 3682 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 64 uneven seed 16, 1537 decisions, 3642 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 65 balanced seed 17, 1052 decisions, 3637 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 66 heavy seed 17, 1942 decisions, 3734 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 67 side_road seed 17, 1842 decisions, 3646 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 68 uneven seed 17, 1475 decisions, 3667 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 69 balanced seed 18, 1407 decisions, 3644 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 70 heavy seed 18, 1857 decisions, 3735 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 71 side_road seed 18, 1780 decisions, 3627 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 72 uneven seed 18, 1545 decisions, 3645 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 73 balanced seed 19, 1712 decisions, 3646 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 74 heavy seed 19, 1825 decisions, 3816 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 75 side_road seed 19, 1617 decisions, 3640 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 76 uneven seed 19, 1356 decisions, 3648 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 77 balanced seed 20, 1439 decisions, 3642 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 78 heavy seed 20, 1920 decisions, 3677 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 79 side_road seed 20, 1724 decisions, 3668 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 80 uneven seed 20, 1660 decisions, 3671 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 81 balanced seed 1, 1557 decisions, 3636 simulated seconds
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+episode 82 heavy seed 1, 1777 decisions, 3696 simulated seconds
+saved results/m7/models/seed_2/m7_seed_2_policy.zip and results/m7/models/seed_2/m7_seed_2_metadata.json

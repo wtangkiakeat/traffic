@@ -1,0 +1,9 @@
+episode,scenario,seed,timesteps,wall_clock_s,decisions,simulated_seconds,initial_forced_seconds,terminated,truncated,overrides_at_decision_points,forced_between_decisions,term_d,term_f,term_p,total_penalty
+1,balanced,1,649,2.1,649,3643.0,9.0,True,False,0,0,1015.457207,0.0,0.0,1015.457207
+2,heavy,1,1762,3.4,1113,3659.0,9.0,True,False,0,2,6531.834677,0.0,0.0,6531.834677
+3,side_road,1,3544,4.2,1782,3642.0,9.0,True,False,0,21,998.928126,0.0,0.0,998.928126
+4,uneven,1,4838,4.9,1294,3649.0,9.0,True,False,0,6,1161.227015,0.0,0.0,1161.227015
+5,balanced,2,5506,5.4,668,3632.0,9.0,True,False,0,0,969.861553,0.0,0.0,969.861553
+6,heavy,2,6538,6.5,1032,3681.0,9.0,True,False,0,0,4293.897926,0.0,0.0,4293.897926
+7,side_road,2,8432,7.5,1894,3622.0,9.0,True,False,0,34,983.005331,0.0,0.0,983.005331
+8,uneven,2,9846,8.2,1414,3647.0,9.0,True,False,0,4,1119.95126,0.0,0.0,1119.95126

@@ -1,0 +1,56 @@
+{
+  "verified": true,
+  "status": "complete",
+  "mode": "smoke",
+  "runs": 16,
+  "deterministic_repeats": 3,
+  "route_files_checked": 120,
+  "source_sha256": "3ab74575ca86eadc8499261c158f504dbc413f0fe79820a4462a9551f00a9f62",
+  "policy_sha256": "364ccb87e811521358aacae077452eb7ba8254c5ce6c2192b6771b60c5ffa2b8",
+  "training_metadata_sha256": "8a0c3709157d62561b23b049679bde205423b86673546bac0d9aaa0e19b1ae99",
+  "sumo_version": "SUMO 1.28.0",
+  "dqn_minus_max_pressure": {
+    "balanced": {
+      "seeds": [
+        101
+      ],
+      "mean_delta_seconds": 4.4399999999999995,
+      "min_delta_seconds": 4.4399999999999995,
+      "max_delta_seconds": 4.4399999999999995,
+      "dqn_lower_delay_seeds": 0
+    },
+    "heavy": {
+      "seeds": [
+        101
+      ],
+      "mean_delta_seconds": 32.46,
+      "min_delta_seconds": 32.46,
+      "max_delta_seconds": 32.46,
+      "dqn_lower_delay_seeds": 0
+    },
+    "side_road": {
+      "seeds": [
+        101
+      ],
+      "mean_delta_seconds": 4.0,
+      "min_delta_seconds": 4.0,
+      "max_delta_seconds": 4.0,
+      "dqn_lower_delay_seeds": 0
+    },
+    "uneven": {
+      "seeds": [
+        101
+      ],
+      "mean_delta_seconds": 1.25,
+      "min_delta_seconds": 1.25,
+      "max_delta_seconds": 1.25,
+      "dqn_lower_delay_seeds": 0
+    }
+  },
+  "limits": [
+    "one training seed",
+    "one isolated intersection",
+    "no pedestrians or priority vehicles in training demand",
+    "held-out results must not be used for retuning"
+  ]
+}

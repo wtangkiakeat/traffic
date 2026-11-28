@@ -30,25 +30,24 @@ This project uses:
 Three numbers are mandatory context and belong in the same table, not in a
 footnote, because each one can make a bad controller look good:
 
-  unfinished   Vehicles that never completed a trip. tripinfo is written only on
-               arrival unless --tripinfo-output.write-unfinished is passed, so
-               without this a congested controller wins by survivorship.
+  unfinished   Departed vehicles that never completed a trip, including departures
+               before warmup. Never-inserted demand is counted separately.
   teleports    Should be 0, because the runner disables teleporting. Reported so
                that a non-zero value is visible rather than silent.
-  total_depart_delay  Catches a controller that keeps demand out of the network. A
-               controller that blocks insertion looks excellent on the delay of the
-               vehicles that did get in.
+  total_depart_delay  Insertion delay summed across all departed trips. Uninserted
+               demand is mandatory context because it has no completed delay.
 
 THE MEASUREMENT WINDOW
 ======================
-Vehicles that departed before WARMUP seconds are excluded, because the network
-starts empty and the first arrivals see an unrealistically free intersection.
+Delay means exclude vehicles that departed before WARMUP seconds, because the
+network starts empty. Whole-episode demand and safety accounting has no warmup.
 Vehicles are attributed to an approach by their id, which make_routes.py writes as
 <approach>_<movement>_<n>.
 """
 
 import csv
 import os
+import tempfile
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 
@@ -60,7 +59,9 @@ EPISODE_FIELDS = [
     # primary
     "mean_time_loss", "worst_approach_mean_wait", "worst_approach",
     # mandatory context
-    "unfinished", "teleports", "total_depart_delay",
+    "unfinished", "uninserted", "teleports", "collisions", "total_depart_delay",
+    "demanded", "loaded", "inserted", "arrived_total", "running", "waiting",
+    "emergency_stops", "emergency_braking", "undeparted_records",
     # secondary
     "vehicles_measured", "arrived", "throughput_veh_per_h",
     "mean_waiting_time", "mean_duration", "mean_depart_delay",
@@ -68,7 +69,8 @@ EPISODE_FIELDS = [
     # controller behaviour
     "override_rate", "fallback_activations", "decisions",
     # housekeeping
-    "sim_end", "wall_clock_s",
+    "sim_end", "sim_cap", "wall_clock_s",
+    "controller_config", "policy_sha256", "route_sha256", "source_sha256", "sumo_version",
 ]
 
 STEP_FIELDS = [
@@ -88,27 +90,34 @@ def approach_of(vehicle_id):
 def parse_tripinfo(path, warmup=WARMUP_SECONDS):
     """Aggregates one run's tripinfo file.
 
-    A record without an 'arrival' attribute is a vehicle that never finished. Those
-    are counted, and excluded from the delay means, because a vehicle still queued
-    at the end has no final delay to average.
+    Unfinished departures and negative-departure records are counted before the
+    warmup filter. Only completed trips contribute to delay means.
     """
     root = ET.parse(path).getroot()
     time_losses, waits, durations, depart_delays = [], [], [], []
     per_approach = defaultdict(list)
     unfinished = 0
     arrived = 0
+    arrived_total = 0
+    undeparted = 0
     total_depart_delay = 0.0
     measured = 0
 
     for trip in root.iter("tripinfo"):
         depart = float(trip.get("depart"))
-        if depart < warmup:
+        if depart < 0:
+            undeparted += 1
             continue
-        measured += 1
         total_depart_delay += float(trip.get("departDelay", 0.0))
         if trip.get("arrival") is None or float(trip.get("arrival", -1)) < 0:
             unfinished += 1
+            if depart >= warmup:
+                measured += 1
             continue
+        arrived_total += 1
+        if depart < warmup:
+            continue
+        measured += 1
         arrived += 1
         time_losses.append(float(trip.get("timeLoss")))
         waiting = float(trip.get("waitingTime"))
@@ -142,6 +151,8 @@ def parse_tripinfo(path, warmup=WARMUP_SECONDS):
         "total_depart_delay": total_depart_delay,
         "unfinished": unfinished,
         "arrived": arrived,
+        "arrived_total": arrived_total,
+        "undeparted_records": undeparted,
         "vehicles_measured": measured,
         "worst_approach": worst_approach,
         "worst_approach_mean_wait": approach_means.get(worst_approach, -1.0),
@@ -154,13 +165,29 @@ def parse_tripinfo(path, warmup=WARMUP_SECONDS):
 
 
 def parse_statistics(path):
-    """Teleports, which should be zero because the runner disables them."""
-    if not os.path.exists(path):
-        return {"teleports": -1}
+    """Read whole-episode demand, safety counters, and actual simulation end."""
     root = ET.parse(path).getroot()
-    for teleports in root.iter("teleports"):
-        return {"teleports": int(teleports.get("total", 0))}
-    return {"teleports": 0}
+    fields = {
+        "performance": {"sim_end": ("end", float)},
+        "vehicles": {key: (key, int) for key in ("loaded", "inserted", "running", "waiting")},
+        "teleports": {"teleports": ("total", int)},
+        "safety": {
+            "collisions": ("collisions", int),
+            "emergency_stops": ("emergencyStops", int),
+            "emergency_braking": ("emergencyBraking", int),
+        },
+    }
+    result = {}
+    for tag, attributes in fields.items():
+        element = root.find(tag)
+        if element is None:
+            raise ValueError("missing <%s> in statistics %s" % (tag, path))
+        for key, (attribute, convert) in attributes.items():
+            value = element.get(attribute)
+            if value is None:
+                raise ValueError("missing %s.%s in statistics %s" % (tag, attribute, path))
+            result[key] = convert(value)
+    return result
 
 
 def parse_pedestrians(path):
@@ -185,12 +212,42 @@ def parse_pedestrians(path):
 
 
 def write_episodes(rows, path):
-    exists = os.path.exists(path)
-    with open(path, "a" if exists else "w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=EPISODE_FIELDS, extrasaction="ignore")
-        if not exists:
+    """Replace matching controller/scenario/seed rows without duplicating reruns."""
+    def keyed(records):
+        result = {}
+        for row in records:
+            missing = set(EPISODE_FIELDS) - row.keys()
+            if missing:
+                raise ValueError("episode row is missing fields: %s" % sorted(missing))
+            key = (str(row["controller"]), str(row["scenario"]), int(row["seed"]))
+            if key in result:
+                raise ValueError("duplicate episode: %s" % (key,))
+            result[key] = row
+        return result
+
+    incoming = keyed(rows)
+    existing = {}
+    if os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as handle:
+            reader = csv.DictReader(handle)
+            if reader.fieldnames != EPISODE_FIELDS:
+                raise ValueError("incompatible episode CSV schema at %s; use a new output path" % path)
+            existing = keyed(reader)
+    existing.update(incoming)
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", newline="", encoding="utf-8",
+                                         dir=directory, delete=False) as handle:
+            temporary = handle.name
+            writer = csv.DictWriter(handle, fieldnames=EPISODE_FIELDS, extrasaction="ignore")
             writer.writeheader()
-        writer.writerows(rows)
+            writer.writerows(existing[key] for key in sorted(existing))
+        os.replace(temporary, path)
+    finally:
+        if temporary and os.path.exists(temporary):
+            os.unlink(temporary)
 
 
 class StepWriter:

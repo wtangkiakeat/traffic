@@ -32,14 +32,22 @@ class DqnPolicyController:
     def __init__(self, path=None, deterministic=True):
         from stable_baselines3 import DQN
 
-        path = path or os.path.join("results", "dqn_policy")
+        path = path or os.path.join("results", "performance", "models", "seed_0", "performance_seed_0_policy")
         if not os.path.exists(path + ".zip") and not os.path.exists(path):
             raise SystemExit(
                 "no trained policy at %s.zip. Run scripts/train_dqn.py first." % path)
         self.model = DQN.load(path, device="cpu")
+        schema = getattr(self.model, "feature_schema", "legacy_v1")
+        if schema == "phase_relative_v1":
+            import performance_features
+            self.encode = performance_features.encode
+        elif schema == "legacy_v1":
+            self.encode = features.encode
+        else:
+            raise ValueError("unsupported saved feature schema: %s" % schema)
         self.deterministic = deterministic
 
     def decide(self, obs):
-        vector = features.encode(obs)
+        vector = self.encode(obs)
         action, _ = self.model.predict(vector, deterministic=self.deterministic)
         return ACTIONS[int(action)]

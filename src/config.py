@@ -5,6 +5,14 @@ computed from published equations. Change these freely. Changing phases.py means
 rebuilding the network.
 """
 
+SIM_CAP_SECONDS = 5400
+MAX_DEPART_DELAY = 900
+WAIT_REFRESH_STEPS = 5
+
+# Selected on training seeds 1 to 3. See results/tuning_log.md.
+ACT_MAX_GAP = 2.0
+MP_MARGIN = 2
+
 # How long an approach may wait for service before the supervisor forces a request.
 # This is a fairness floor, not a guarantee of instant service. The approach is
 # served at the next safe opportunity, which still means minimum green, yellow and

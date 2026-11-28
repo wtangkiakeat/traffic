@@ -1,0 +1,108 @@
+{
+  "status": "complete",
+  "learner_seed": 0,
+  "feature_schema": "phase_relative_v1",
+  "dataset": "scratch/performance_queue.npz",
+  "dataset_sha256": "820c03caa80c2a5bd136d53ecbec67e3f455147cd8a006255534de378b280c65",
+  "dataset_config": {
+    "reward": "queue",
+    "gamma": 0.99,
+    "alpha": 2.0,
+    "margin": 1.0,
+    "beta": 0.0,
+    "training_route_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "transitions": 27594,
+    "dataset_sha256": "820c03caa80c2a5bd136d53ecbec67e3f455147cd8a006255534de378b280c65",
+    "feature_schema": "phase_relative_v1"
+  },
+  "training_route_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "validation_route_seeds": [
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "steps": 10000,
+  "learning_rate": 2e-05,
+  "gamma_per_second": 0.99,
+  "reward": "queue",
+  "warmstart": false,
+  "gap_scale": 20.0,
+  "initial_teacher_agreement": 0.9013191273465246,
+  "actual_timesteps": 10000,
+  "gradient_updates": 2500,
+  "parameter_delta_l2": 0.24637800455093384,
+  "final_teacher_agreement": 0.8946872508516344,
+  "changed_actions": 0.006631876494890193,
+  "training_pairs": [
+    [
+      "balanced",
+      1
+    ],
+    [
+      "balanced",
+      2
+    ],
+    [
+      "heavy",
+      1
+    ],
+    [
+      "side_road",
+      1
+    ],
+    [
+      "uneven",
+      1
+    ]
+  ],
+  "hyperparameters": {
+    "net_arch": [],
+    "train_freq": 4,
+    "batch_size": 128
+  },
+  "source_hashes": {
+    "/Users/sengyee/wilson_traffic_prototype/traffic/scripts/improve_dqn.py": "3b55bfadb8a127081b9e62f1defe7a8819a0057f1a0511e188d0dd9496a5d38e",
+    "src/adapter.py": "66d41d21c2a067b2e252f47bb68470b224fac7a5450f71f98f4b76af2a7f327a",
+    "src/config.py": "f8c66cee98e2053cd1823de2966443d8a5cc59a0f1def678fcd654e58a731618",
+    "src/controllers/actuated.py": "faa4a965e56508ab56bce3976524b7a80880f56a402946bfd416feb507c5ea01",
+    "src/controllers/dqn_policy.py": "3b69de13696d02a3db3ef1173a5a05bc3ce2fd28e85de013e1f9b772004c945c",
+    "src/controllers/fixed_time.py": "4e9178006a57b70c53561adf056f98c9b84249784d7ad37251f02d1226a02272",
+    "src/controllers/max_pressure.py": "6e6442efbbedd948224fda589e0c5e2784cb4cad0b955ac4f19ca6c3e799f633",
+    "src/env.py": "ec496ab9d4e8aebe77d537a75c060c6dc9683d333600636b4cc5a78c421d10c8",
+    "src/features.py": "6a0c855a202d25053dd5cfe81709637feaa8f634e540919995e85b442978708c",
+    "src/m7_analysis.py": "93fe78fd985c13d3a12cb2fe0486891e92d5f9bc304d3d0bdf09b2298282165d",
+    "src/metrics.py": "72608c0f1929626784a92c2c1ebf8077c0a97fd8c3705e23fb4979a58fdfe38e",
+    "src/observation.py": "fd0fcd80624fcb6fdaeae6cd2b3f71803d69c8d99d90e5e045c643be1fc8e1ae",
+    "src/performance_env.py": "48566fa273b858847010f991a092ef4c60e524427f6ab7f4b33d1268ca2d41cb",
+    "src/performance_features.py": "4d65142edd3d42a6ffd28a5d96c5567cb4bae2a26a841ae4b3711605b7014d6e",
+    "src/phases.py": "ed9445a307873bc50907bbe84595bb7c587047daa57e95adc67f8c9edf20f575",
+    "src/supervisor.py": "a38ecdd2713a5310556ea5a723f191a51d983548f36855f143f4fc9a1d7932b9",
+    "src/training_artifacts.py": "8ae52d049a68264b32c8674f000e6bae24a6a8d4b4eb040ea39e09072c24ab83"
+  },
+  "policy_sha256": "b58229e405ff153135e0a6be54bc41d1123a6b6d730248dd85595f44062bd250",
+  "clone_path": "scratch/performance_models/cold_queue_policy_clone.zip"
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "Complete the isolated-intersection prototype with a frozen multi-seed evaluation",
+  "learner_seeds": [0, 1, 2, 3, 4],
+  "training_timesteps": 100000,
+  "training_route_seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+  "scenarios": ["balanced", "heavy", "side_road", "uneven"],
+  "traffic_splits": {
+    "historical": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
+    "confirmatory": [201, 202, 203, 204, 205, 206, 207, 208, 209, 210]
+  },
+  "baselines": ["fixed_time", "actuated", "max_pressure"],
+  "baseline_parameters": {"green_seconds": 30.0, "max_gap": 2.0, "margin": 2},
+  "ablation": {"controllers": ["max_pressure", "dqn"], "learner_seed": 0, "split": "confirmatory", "fairness_enabled": false},
+  "expected_main_episodes": 640,
+  "expected_ablation_episodes": 80,
+  "primary_metric": "mean_time_loss",
+  "secondary_metrics": ["worst_approach_mean_wait", "override_rate", "total_depart_delay"],
+  "required_zero_counters": ["unfinished", "uninserted", "teleports", "collisions", "running", "waiting"],
+  "comparison": "DQN minus tuned max-pressure on matched traffic seeds, reported separately by scenario and split",
+  "uncertainty": {"method": "crossed bootstrap resampling learner indices and shared traffic indices independently", "resamples": 10000, "seed": 4701, "interval": 0.95},
+  "model_selection": "No checkpoint, learner-seed, reward, hyperparameter or baseline selection using either evaluation split",
+  "performance_target": "Lower mean time loss than tuned max-pressure; the measured outcome may fail this target",
+  "completion": "All prescribed experiments and integrity checks finish with a reproducible report, regardless of performance-target outcome",
+  "scope_exclusions": ["public-road deployment", "corridor stretch goal", "real-world safety certification", "claims that priority behavior was learned"]
+}

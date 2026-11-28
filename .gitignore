@@ -4,3 +4,6 @@ __pycache__/
 results/*.csv
 results/*.xml
 scratch/
+!results/training_m6.csv
+
+.DS_Store

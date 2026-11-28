@@ -18,6 +18,11 @@ Usage:
 """
 
 import argparse
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import xml.etree.ElementTree as ET
 import os
 import sys
 import time
@@ -35,6 +40,8 @@ sys.path.insert(0, HERE)
 import metrics  # noqa: E402
 import phases  # noqa: E402
 from adapter import SumoAdapter  # noqa: E402
+from config import (SIM_CAP_SECONDS, MAX_DEPART_DELAY, WAIT_REFRESH_STEPS,
+                    ACT_MAX_GAP, MP_MARGIN)
 from actuated import ActuatedController  # noqa: E402
 from dqn_policy import DqnPolicyController  # noqa: E402
 from fixed_time import FixedTimeController  # noqa: E402
@@ -48,17 +55,37 @@ ROUTE_DIR = os.path.join("scenarios", "routes")
 RESULTS = "results"
 SCRATCH = "scratch"
 
-SIM_CAP_SECONDS = 5400     # demand ends at 3600; the tail is allowed to drain
-MAX_DEPART_DELAY = 900     # identical for every arm
-
 CONTROLLERS = {
-    "fixed_time": lambda: FixedTimeController(green_seconds=30.0),
-    "actuated": lambda: ActuatedController(max_gap=float(os.environ.get("ACT_MAX_GAP", 3.0))),
-    "max_pressure": lambda: MaxPressureController(
-        margin=int(os.environ.get("MP_MARGIN", 0))),
-    "dqn": lambda: DqnPolicyController(
-        path=os.environ.get("DQN_POLICY", os.path.join("results", "dqn_policy"))),
+    "fixed_time": FixedTimeController,
+    "actuated": ActuatedController,
+    "max_pressure": MaxPressureController,
+    "dqn": DqnPolicyController,
 }
+
+
+def controller_config(name, policy_path=None):
+    return {
+        "fixed_time": {"green_seconds": 30.0},
+        "actuated": {"max_gap": float(os.environ.get("ACT_MAX_GAP", ACT_MAX_GAP))},
+        "max_pressure": {"margin": int(os.environ.get("MP_MARGIN", MP_MARGIN))},
+        "dqn": {"path": policy_path or os.environ.get("DQN_POLICY", "results/performance/models/seed_0/performance_seed_0_policy")},
+    }[name]
+
+
+def file_hash(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def source_hash():
+    digest = hashlib.sha256()
+    inputs = [*Path("src").rglob("*.py"), *Path("scripts").glob("*.py"),
+              *Path("tests").glob("test_*.py"),
+              Path(NET), Path(ADD)]
+    for path in sorted(inputs):
+        digest.update(str(path).encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
 
 # Programs defined in the additional file, and whether each ever serves the
 # pedestrian crossing at index 16.
@@ -84,6 +111,7 @@ def common_args(tripinfo, statistics, personinfo):
         "--duration-log.statistics",
         "--tripinfo-output", tripinfo,
         "--tripinfo-output.write-unfinished",
+        "--tripinfo-output.write-undeparted",
         "--statistic-output", statistics,
         "--personinfo-output", personinfo,
         "--end", str(SIM_CAP_SECONDS),
@@ -91,7 +119,7 @@ def common_args(tripinfo, statistics, personinfo):
 
 
 def run_one(controller_name, native_program, scenario, seed, binary, write_steps,
-            no_fairness=False):
+            no_fairness=False, policy_path=None):
     routes = route_path(scenario, seed)
     if not os.path.exists(routes):
         raise SystemExit("missing route file %s. Run scripts/make_routes.py --all" % routes)
@@ -108,34 +136,36 @@ def run_one(controller_name, native_program, scenario, seed, binary, write_steps
                 % (scenario, native_program))
 
     tag = "%s_%s_%03d" % (controller_name or ("native_" + native_program), scenario, seed)
-    tripinfo = os.path.join(SCRATCH, tag + ".tripinfo.xml")
-    statistics = os.path.join(SCRATCH, tag + ".stats.xml")
-    personinfo = os.path.join(SCRATCH, tag + ".personinfo.xml")
+    os.makedirs(SCRATCH, exist_ok=True)
+    run_dir = tempfile.mkdtemp(prefix=tag + "_", dir=SCRATCH)
+    tripinfo = os.path.join(run_dir, "tripinfo.xml")
+    statistics = os.path.join(run_dir, "stats.xml")
+    personinfo = os.path.join(run_dir, "personinfo.xml")
+    params = controller_config(controller_name, policy_path) if controller_name else {}
+    controller = CONTROLLERS[controller_name](**params) if controller_name else None
 
     step_writer = None
     if write_steps:
-        os.makedirs(os.path.join(RESULTS, "steps"), exist_ok=True)
         step_writer = metrics.StepWriter(
-            os.path.join(RESULTS, "steps", tag + ".csv"),
+            os.path.join(run_dir, "steps.csv"),
             controller_name or native_program, scenario, seed)
 
     started = time.perf_counter()
     adapter = SumoAdapter(binary, NET, ADD, routes,
                           extra_args=common_args(tripinfo, statistics, personinfo)
                           + ["--seed", str(seed)],
-                          wait_refresh_steps=5)
+                          wait_refresh_steps=WAIT_REFRESH_STEPS)
     supervisor = SafetySupervisor(fairness_enabled=not no_fairness)
-    adapter.start()
     try:
+        adapter.start()
+        sumo_version = adapter.version
         if native_program:
             # Hand the signal back to SUMO and just step. No supervisor involved.
-            import traci
-            traci.trafficlight.setProgram("C", native_program)
-            while adapter.running():
+            adapter.set_program(native_program)
+            while adapter.running() and adapter.time < SIM_CAP_SECONDS:
                 adapter.step()
         else:
-            controller = CONTROLLERS[controller_name]()
-            while adapter.running():
+            while adapter.running() and adapter.time < SIM_CAP_SECONDS:
                 obs = adapter.observe(supervisor.phase, supervisor.decision_elapsed)
                 action = supervisor.step(obs, controller.decide(obs))
                 adapter.apply(action.state)
@@ -147,9 +177,11 @@ def run_one(controller_name, native_program, scenario, seed, binary, write_steps
                     step_writer.write(obs, action)
                 adapter.step()
     finally:
-        adapter.close()
-        if step_writer:
-            step_writer.close()
+        try:
+            adapter.close()
+        finally:
+            if step_writer:
+                step_writer.close()
     wall = time.perf_counter() - started
 
     row = {
@@ -160,13 +192,31 @@ def run_one(controller_name, native_program, scenario, seed, binary, write_steps
         "override_rate": round(supervisor.override_rate, 4) if not native_program else "",
         "fallback_activations": supervisor.fallback_activations if not native_program else "",
         "decisions": supervisor.decision_count if not native_program else "",
-        "sim_end": SIM_CAP_SECONDS,
+        "sim_cap": SIM_CAP_SECONDS,
+        "controller_config": json.dumps(dict(params, fairness_enabled=not no_fairness), sort_keys=True),
+        "policy_sha256": "",
+        "route_sha256": file_hash(routes),
+        "source_sha256": source_hash(),
+        "sumo_version": sumo_version,
         "wall_clock_s": round(wall, 1),
     }
+    if controller_name == "dqn":
+        policy_file = Path(params["path"])
+        if not policy_file.is_file():
+            policy_file = Path(str(policy_file) + ".zip")
+        row["policy_sha256"] = file_hash(policy_file)
+    row["demanded"] = len(ET.parse(routes).getroot().findall("vehicle"))
     row.update(metrics.parse_tripinfo(tripinfo))
     row.update(metrics.parse_statistics(statistics))
+    row["uninserted"] = row["demanded"] - row["inserted"]
+    if row["uninserted"] < 0:
+        raise ValueError("inserted count exceeds committed vehicle demand")
+    if not row["collisions"] and not row["teleports"]:
+        if row["arrived_total"] + row["running"] != row["inserted"]:
+            raise ValueError("trip and vehicle counters do not reconcile")
+    measurement_seconds = max(0.0, row["sim_end"] - metrics.WARMUP_SECONDS)
     row["throughput_veh_per_h"] = round(
-        row["arrived"] / ((SIM_CAP_SECONDS - metrics.WARMUP_SECONDS) / 3600.0), 1)
+        row["arrived"] * 3600.0 / measurement_seconds, 1) if measurement_seconds else 0.0
     for key in ("mean_time_loss", "worst_approach_mean_wait", "mean_waiting_time",
                 "mean_duration", "mean_depart_delay", "total_depart_delay",
                 "mean_wait_N2C", "mean_wait_E2C", "mean_wait_S2C", "mean_wait_W2C"):
@@ -185,7 +235,8 @@ def main():
     parser.add_argument("--no-fairness", action="store_true",
                         help="disable the fairness floor, for the ablation")
     parser.add_argument("--gui", action="store_true", help="run with sumo-gui, one run only")
-    parser.add_argument("--out", default=os.path.join(RESULTS, "episodes.csv"))
+    parser.add_argument("--policy", help="DQN checkpoint path, defaults to the M7 learner-0 policy")
+    parser.add_argument("--out", default=os.path.join(RESULTS, "experiments", "episodes.csv"))
     args = parser.parse_args()
 
     if bool(args.controller) == bool(args.native_program):
@@ -197,7 +248,8 @@ def main():
     # libsumo links the simulation into this process, so it wants a plain label as
     # the first argument and fails to parse an absolute path there. Only the GUI
     # path, which goes through real traci, needs the executable.
-    binary = os.path.join(sumo_home, "bin", "sumo-gui.exe") if args.gui else "sumo"
+    gui_name = "sumo-gui.exe" if os.name == "nt" else "sumo-gui"
+    binary = os.path.join(sumo_home, "bin", gui_name) if args.gui else "sumo"
 
     scenarios = sorted(SCENARIOS) if args.scenarios == "all" else args.scenarios.split(",")
     if args.seeds == "eval":
@@ -207,6 +259,14 @@ def main():
     else:
         seeds = [int(s) for s in args.seeds.split(",")]
 
+    if not scenarios or any(s not in SCENARIOS for s in scenarios):
+        parser.error("unknown or empty scenario selection")
+    if len(scenarios) != len(set(scenarios)) or not seeds or len(seeds) != len(set(seeds)):
+        parser.error("scenarios and seeds must be nonempty and unique")
+    if any(seed < 0 or seed >= 2**31 for seed in seeds):
+        parser.error("seeds must be between 0 and 2147483647")
+    if args.gui and len(scenarios) * len(seeds) != 1:
+        parser.error("GUI mode requires one scenario and one seed")
     os.makedirs(RESULTS, exist_ok=True)
     os.makedirs(SCRATCH, exist_ok=True)
 
@@ -216,8 +276,9 @@ def main():
     for scenario in scenarios:
         for seed in seeds:
             row = run_one(args.controller, args.native_program, scenario, seed,
-                          binary, args.steps, args.no_fairness)
+                          binary, args.steps, args.no_fairness, args.policy)
             rows.append(row)
+            metrics.write_episodes([row], args.out)
             done += 1
             print("[%2d/%2d] %-10s seed %3d  timeLoss %7.2f  worstWait %7.2f (%s)  "
                   "unfinished %3d  %.1fs"
@@ -225,8 +286,7 @@ def main():
                      row["worst_approach_mean_wait"], row["worst_approach"],
                      row["unfinished"], row["wall_clock_s"]))
 
-    metrics.write_episodes(rows, args.out)
-    print("\nappended %d rows to %s" % (len(rows), args.out))
+    print("\nwrote %d rows to %s" % (len(rows), args.out))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,53 @@
+{
+  "attribution": "Presence-aware teacher initialization followed by genuine duration-aware DQN updates. Not a from-scratch or Pareto-superiority claim.",
+  "baseline_mean_time_loss": 20.806500000000003,
+  "crossed_descriptive_95_interval_seconds": [
+    -2.194833333333333,
+    -1.094166666666667
+  ],
+  "episodes": 80,
+  "learned_mean_time_loss": 19.209166666666672,
+  "learner_seeds": [
+    "0",
+    "1",
+    "2"
+  ],
+  "limitations": [
+    "Three learner seeds.",
+    "One isolated junction.",
+    "Fairness is a separately reported trade-off."
+  ],
+  "method": "Each learner uses identical traffic; bootstrap independently samples learners and common traffic indices, averaging the four scenarios within each draw.",
+  "paired_delta_seconds": -1.5973333333333328,
+  "per_scenario": {
+    "balanced": {
+      "delta_seconds": -0.9853333333333335,
+      "relative_regression": -0.07247229577326667,
+      "worst_wait_delta_seconds": -0.7286666666666667
+    },
+    "heavy": {
+      "delta_seconds": -2.826666666666666,
+      "relative_regression": -0.06394594757638826,
+      "worst_wait_delta_seconds": 2.9853333333333345
+    },
+    "side_road": {
+      "delta_seconds": -1.0046666666666668,
+      "relative_regression": -0.08802055954675547,
+      "worst_wait_delta_seconds": 2.488000000000001
+    },
+    "uneven": {
+      "delta_seconds": -1.5726666666666664,
+      "relative_regression": -0.1122371300789799,
+      "worst_wait_delta_seconds": 2.3866666666666663
+    }
+  },
+  "performance_goal_met": true,
+  "relative_improvement": 0.07677088089459219,
+  "traffic_seeds": [
+    16,
+    17,
+    18,
+    19,
+    20
+  ]
+}
