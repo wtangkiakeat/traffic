@@ -1,0 +1,74 @@
+{
+  "max_pressure": {
+    "mean_time_loss": 20.8065,
+    "improvement": 0.0,
+    "mean_worst_wait": 17.3295,
+    "outcomes": {
+      "uninserted": 0,
+      "unfinished": 0,
+      "collisions": 0,
+      "teleports": 0
+    },
+    "episodes": 20
+  },
+  "clone_urgency": {
+    "mean_time_loss": 18.654,
+    "improvement": 0.10345324778314469,
+    "mean_worst_wait": 18.5985,
+    "outcomes": {
+      "uninserted": 0,
+      "unfinished": 0,
+      "collisions": 0,
+      "teleports": 0
+    },
+    "episodes": 20
+  },
+  "warm_urgency": {
+    "mean_time_loss": 20.130000000000003,
+    "improvement": 0.0325138778747025,
+    "mean_worst_wait": 19.686,
+    "outcomes": {
+      "uninserted": 0,
+      "unfinished": 0,
+      "collisions": 0,
+      "teleports": 0
+    },
+    "episodes": 20
+  },
+  "warm_delay": {
+    "mean_time_loss": 19.1295,
+    "improvement": 0.0805998125585754,
+    "mean_worst_wait": 18.926499999999997,
+    "outcomes": {
+      "uninserted": 0,
+      "unfinished": 0,
+      "collisions": 0,
+      "teleports": 0
+    },
+    "episodes": 20
+  },
+  "cold_queue": {
+    "mean_time_loss": 72.436,
+    "improvement": -2.481412058731647,
+    "mean_worst_wait": 64.89,
+    "outcomes": {
+      "uninserted": 34,
+      "unfinished": 0,
+      "collisions": 0,
+      "teleports": 0
+    },
+    "episodes": 20
+  },
+  "warm_delay99": {
+    "mean_time_loss": 19.144,
+    "improvement": 0.07990291495446145,
+    "mean_worst_wait": 18.931,
+    "outcomes": {
+      "uninserted": 0,
+      "unfinished": 0,
+      "collisions": 0,
+      "teleports": 0
+    },
+    "episodes": 20
+  }
+}

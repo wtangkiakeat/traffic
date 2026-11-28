@@ -74,7 +74,8 @@ class SumoAdapter:
         ] + self.extra_args)
 
     def close(self):
-        traci.close()
+        if traci.isLoaded():
+            traci.close()
 
     # -- reading ---------------------------------------------------------------
 
@@ -190,6 +191,25 @@ class SumoAdapter:
 
     def step(self):
         traci.simulationStep()
+
+    @property
+    def time(self):
+        return traci.simulation.getTime()
+
+    @property
+    def version(self):
+        return traci.getVersion()[1]
+
+    def instantaneous_delay(self):
+        total = 0.0
+        for vehicle in traci.vehicle.getIDList():
+            allowed = traci.vehicle.getAllowedSpeed(vehicle)
+            if allowed > 0:
+                total += max(0.0, 1.0 - traci.vehicle.getSpeed(vehicle) / allowed)
+        return total
+
+    def set_program(self, program):
+        traci.trafficlight.setProgram(TLS, program)
 
     def note_green(self, group, now):
         self._green_since[group] = now

@@ -1,0 +1,105 @@
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (3ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (2ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scratch/m1.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 1200.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.07s
+ Real time factor: 16901.4
+ UPS: 278112.676056
+Vehicles:
+ Inserted: 513 (Loaded: 518)
+ Running: 17
+ Waiting: 0
+Statistics (avg of 496):
+ RouteLength: 293.25
+ Speed: 8.73
+ Duration: 38.85
+ WaitingTime: 10.89
+ TimeLoss: 17.15
+ DepartDelay: 0.61
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (1ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scratch/m1.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 1200.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.07s
+ Real time factor: 18461.5
+ UPS: 303784.615385
+Vehicles:
+ Inserted: 513 (Loaded: 518)
+ Running: 17
+ Waiting: 0
+Statistics (avg of 496):
+ RouteLength: 293.25
+ Speed: 8.73
+ Duration: 38.85
+ WaitingTime: 10.89
+ TimeLoss: 17.15
+ DepartDelay: 0.61
+Loading net-file from 'scenarios/net/intersection.net.xml' ... done (1ms).
+Loading additional-files from 'scenarios/net/intersection.add.xml' ... done (1ms).
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Loading route-files incrementally from 'scratch/m1.rou.xml'
+Loading done.
+Simulation version 1.28.0 started via libsumo with time: 0.00.
+Simulation ended at time: 1200.00.
+Reason: Libsumo requested termination.
+Performance:
+ Duration: 0.06s
+ Real time factor: 20000
+ UPS: 288500.000000
+Vehicles:
+ Inserted: 513 (Loaded: 518)
+ Running: 11
+ Waiting: 0
+Statistics (avg of 502):
+ RouteLength: 293.25
+ Speed: 9.32
+ Duration: 34.08
+ WaitingTime: 6.55
+ TimeLoss: 12.37
+ DepartDelay: 0.57
+Using libsumo as traci as requested by environment variable.
+================================================================
+program: fixed
+  programs defined on C: 0, actuated, fixed, fixed_ped
+  state changes in 1200 steps: 100
+  pass  every state string is 17 characters
+  pass  no green-to-red and no yellow-to-green on indices 0 to 15
+  note  the crossing is never served by this program, so there is
+        no pedestrian clearance to check. Expected for fixed and actuated.
+  ns_green: n=15 min=30 max=30 mean=30.0  at_max_green=0
+  ew_green: n=14 min=30 max=30 mean=30.0  at_max_green=0
+================================================================
+program: fixed_ped
+  programs defined on C: 0, actuated, fixed, fixed_ped
+  state changes in 1200 steps: 117
+  pass  every state string is 17 characters
+  pass  no green-to-red and no yellow-to-green on indices 0 to 15
+  pass  pedestrian clearance always at least 12 s (observed min 29 s)
+  ns_green: n=15 min=30 max=30 mean=30.0  at_max_green=0
+  ew_green: n=31 min=7 max=23 mean=15.3  at_max_green=0
+================================================================
+program: actuated
+  programs defined on C: 0, actuated, fixed, fixed_ped
+  state changes in 1200 steps: 189
+  pass  every state string is 17 characters
+  pass  no green-to-red and no yellow-to-green on indices 0 to 15
+  note  the crossing is never served by this program, so there is
+        no pedestrian clearance to check. Expected for fixed and actuated.
+  ns_green: n=30 min=10 max=20 mean=12.4  at_max_green=0
+  ew_green: n=29 min=10 max=34 mean=13.9  at_max_green=0
+  pass  green durations vary, so the program is actuating
+================================================================
+VERDICT: PASS

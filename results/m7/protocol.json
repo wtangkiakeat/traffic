@@ -1,0 +1,122 @@
+{
+  "ablation": {
+    "controllers": [
+      "max_pressure",
+      "dqn"
+    ],
+    "fairness_enabled": false,
+    "learner_seed": 0,
+    "split": "confirmatory"
+  },
+  "baseline_parameters": {
+    "green_seconds": 30.0,
+    "margin": 2,
+    "max_gap": 2.0
+  },
+  "baselines": [
+    "fixed_time",
+    "actuated",
+    "max_pressure"
+  ],
+  "comparison": "DQN minus tuned max-pressure on matched traffic seeds, reported separately by scenario and split",
+  "completion": "All prescribed experiments, accounting, safety and integrity checks finish with a reproducible report. Unserved demand is a reported policy outcome, not a missing experiment.",
+  "delay_comparison_validity": "Completed-trip delay is censored when any paired policy leaves unfinished or uninserted demand. Retain all rows and counters; do not claim lower delay as a win in those cases.",
+  "expected_ablation_episodes": 80,
+  "expected_main_episodes": 640,
+  "learner_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "mode": "full",
+  "model_selection": "No checkpoint, learner-seed, reward, hyperparameter or baseline selection using either evaluation split",
+  "performance_counters": [
+    "unfinished",
+    "uninserted",
+    "running",
+    "waiting"
+  ],
+  "performance_target": "Lower mean time loss than tuned max-pressure; the measured outcome may fail this target",
+  "primary_metric": "mean_time_loss",
+  "purpose": "Complete the isolated-intersection prototype with a frozen multi-seed evaluation",
+  "required_zero_counters": [
+    "teleports",
+    "collisions"
+  ],
+  "revision_reason": "Before full training, the3000-step smoke fairness-off DQN lost5 side_road201 trips. Preserve this outcome and separate performance failure from experiment validity. No learning settings or traffic sets changed.",
+  "scenarios": [
+    "balanced",
+    "heavy",
+    "side_road",
+    "uneven"
+  ],
+  "schema_version": 2,
+  "scope_exclusions": [
+    "public-road deployment",
+    "corridor stretch goal",
+    "real-world safety certification",
+    "claims that priority behavior was learned"
+  ],
+  "secondary_metrics": [
+    "worst_approach_mean_wait",
+    "override_rate",
+    "total_depart_delay"
+  ],
+  "traffic_splits": {
+    "confirmatory": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210
+    ],
+    "historical": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ]
+  },
+  "training_route_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "training_timesteps": 100000,
+  "uncertainty": {
+    "interval": 0.95,
+    "method": "crossed bootstrap resampling learner indices and shared traffic indices independently",
+    "resamples": 10000,
+    "seed": 4701
+  }
+}

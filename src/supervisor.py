@@ -273,6 +273,8 @@ class SafetySupervisor:
         group = group_of_phase(self.phase)
         minimum = phases.PHASE_MIN_DURATION[self.phase]
         mode = self._determine_mode(obs, ActionRequest.HOLD)
+        if mode != MODE_NORMAL:
+            return False
         forced = self.priority_decision(obs, group, minimum, mode,
                                         self.elapsed + dt, self.group_green_elapsed + dt)
         return forced is None

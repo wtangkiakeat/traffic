@@ -1,0 +1,46 @@
+Warning: Missing green phase in tlLogic 'C', program 'fixed' for tl-index 16.
+Warning: Missing green phase in tlLogic 'C', program 'actuated' for tl-index 16.
+Using libsumo as traci as requested by environment variable.
+======================================================================
+AMBULANCE
+  ambulance_1 on S2C
+      detected at t=661 s, preemption required: yes
+      green at t=667 s, clearance time 6 s
+  ambulance_2 on E2C
+      detected at t=761 s, preemption required: yes
+      green at t=767 s, clearance time 6 s
+  ambulance_3 on E2C
+      detected at t=819 s, preemption required: yes
+      green at t=825 s, clearance time 6 s
+  Clearance is never zero when a switch is needed, because the yellow
+  and red clearance intervals are served in full. The MUTCD forbids
+  shortening them even for preemption, and the supervisor tests prove
+  the code cannot.
+
+PEDESTRIANS
+  walk intervals inserted on demand: 8
+  longest pedestrian wait observed:  179 s
+  pedestrians who completed a crossing: 20
+  walk duration mean 201.3 s, walk timeLoss mean 38.7 s, max 95.5 s
+  timeLoss is the pedestrian delay metric. personinfo waitingTime
+  means time waiting for a vehicle and is always 0 here.
+
+BUS, priority conditioned on lateness
+  threshold is 45 s behind schedule
+  bus_late     first seen t=471 s, +51 s against schedule, priority granted
+  bus_on_time  first seen t=121 s, -14 s against schedule, priority not granted
+
+BACKUP WHEN THE SYSTEM BREAKS
+  fallback_fixed          76 steps    8.4%
+  normal                 824 steps   91.6%
+  fallback activations: 1
+  detectors were taken offline for t=700 to 780 s
+
+SUPERVISOR
+  decisions: 699
+  overridden: 5  (0.7%)
+  the override rate belongs beside every controller result. A controller
+  overridden most of the time is not the thing producing the numbers.
+
+event log written to results/feature_events.csv
+======================================================================

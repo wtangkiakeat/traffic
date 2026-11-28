@@ -1,0 +1,128 @@
+{
+  "goal": "A learned DQN policy beats tuned max-pressure on previously unopened traffic",
+  "training_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "validation_seeds": [
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "retired_evaluation_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+  ],
+  "sealed_final_seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320
+  ],
+  "final_seeds_must_not_be_generated_or_run_before_selection_freeze": true,
+  "scenarios": [
+    "balanced",
+    "heavy",
+    "side_road",
+    "uneven"
+  ],
+  "baseline": {
+    "controller": "max_pressure",
+    "margin": 2
+  },
+  "target": {
+    "mean_time_loss_relative_improvement_min": 0.05,
+    "max_per_scenario_relative_delay_regression": 0.02,
+    "paired_95_percent_upper_delta_below_zero": true
+  },
+  "hard_constraints": {
+    "collisions": 0,
+    "teleports": 0,
+    "unfinished": 0,
+    "uninserted": 0
+  },
+  "minimum_training_only_attempts": 3,
+  "final_learner_seeds": [
+    0,
+    1,
+    2
+  ],
+  "inference": "Learned Q-network only, no hidden heuristic switch or privileged futuretraffic; same supervisor for every controller",
+  "allowed_training": [
+    "reward/observation/discount improvements",
+    "explicitly disclosed imitation warmstart",
+    "Bellman DQN fine-tuning"
+  ],
+  "selection": "Use training and validation only. Freeze algorithm, checkpoints and acceptance before opening final seeds. Never tune against retired or sealed evaluation sets.",
+  "selected_algorithm": {
+    "training_steps": 10000,
+    "gamma_per_second": 0.995,
+    "reward": "delay",
+    "warmstart": true,
+    "learning_rate": 2e-05,
+    "gap_scale": 20.0,
+    "gradient_updates": 2500,
+    "feature_schema": "phase_relative_v1",
+    "teacher": {
+      "alpha": 2.0,
+      "margin": 1.0,
+      "beta": 0.25,
+      "training_route_seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  }
+}

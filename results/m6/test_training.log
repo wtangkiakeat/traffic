@@ -1,0 +1,7 @@
+Using libsumo as traci as requested by environment variable.
+episode 1 balanced seed 1, 10 decisions, 25 simulated seconds
+...
+----------------------------------------------------------------------
+Ran 3 tests in 3.287s
+
+OK

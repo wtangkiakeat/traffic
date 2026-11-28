@@ -8,9 +8,13 @@ Usage, from the project root:
     .\\.venv\\Scripts\\python.exe scripts\\demo_features.py
 """
 
+import argparse
 import csv
 import os
 import sys
+
+if "--gui" not in sys.argv:
+    os.environ["LIBSUMO_AS_TRACI"] = "1"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "src"))
@@ -34,17 +38,27 @@ FAILURE_WINDOWS = [(700.0, 780.0)]
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--gui", action="store_true", help="show the SUMO visualization")
+    parser.add_argument("--delay", type=float, default=100,
+                        help="milliseconds between GUI steps (default: 100)")
+    args = parser.parse_args()
     sumo_home = os.environ.get("SUMO_HOME")
     if not sumo_home:
-        print("SUMO_HOME is not set. Dot-source scripts/env.ps1 first.")
+        print("SUMO_HOME is not set. Source scripts/env.sh or scripts/env.ps1 first.")
         return 1
-    binary = os.path.join(sumo_home, "bin", "sumo.exe")
+    binary_name = "sumo-gui" if args.gui else "sumo"
+    if os.name == "nt":
+        binary_name += ".exe"
+    binary = os.path.join(sumo_home, "bin", binary_name)
 
     os.makedirs("results", exist_ok=True)
+    os.makedirs("scratch", exist_ok=True)
     adapter = SumoAdapter(binary, NET, ADD, ROUTES, failure_windows=FAILURE_WINDOWS,
                           extra_args=["--tripinfo-output", os.path.join("scratch", "demo.tripinfo.xml"),
                                       "--tripinfo-output.write-unfinished",
-                                      "--personinfo-output", os.path.join("scratch", "demo.personinfo.xml")])
+                                      "--personinfo-output", os.path.join("scratch", "demo.personinfo.xml")]
+                          + (["--start", "--delay", str(args.delay)] if args.gui else []))
     supervisor = SafetySupervisor()
     controller = FixedTimeController(green_seconds=30.0)
 

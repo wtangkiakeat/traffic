@@ -1,0 +1,38 @@
+[
+  {
+    "controller": "max_pressure",
+    "learner_seed": null,
+    "scenario": "balanced",
+    "traffic_seed": 201
+  },
+  {
+    "controller": "dqn",
+    "learner_seed": 0,
+    "scenario": "balanced",
+    "traffic_seed": 201
+  },
+  {
+    "controller": "dqn",
+    "learner_seed": 1,
+    "scenario": "balanced",
+    "traffic_seed": 201
+  },
+  {
+    "controller": "dqn",
+    "learner_seed": 2,
+    "scenario": "balanced",
+    "traffic_seed": 201
+  },
+  {
+    "controller": "dqn",
+    "learner_seed": 3,
+    "scenario": "balanced",
+    "traffic_seed": 201
+  },
+  {
+    "controller": "dqn",
+    "learner_seed": 4,
+    "scenario": "balanced",
+    "traffic_seed": 201
+  }
+]

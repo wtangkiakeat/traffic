@@ -1,0 +1,33 @@
+================================================================
+  pass  minimum green holds the green for MIN_GREEN seconds
+  pass  minimum green is recorded as an override
+  pass  maximum green forces a switch
+  pass  yellow runs its full length at least once
+  pass  all-red is served between the groups
+  pass  no illegal transition in 10000 randomized requests
+  pass  fairness floor overrides a controller that wants to hold
+  pass  fairness floor waits for minimum green first
+  pass  an on-time bus gets no priority
+  pass  a late bus on the opposing approach gets an early green
+  pass  a late bus on the green approach extends the green
+  pass  emergency preemption is requested
+  pass  emergency still serves yellow before red
+  pass  emergency still serves all-red
+  pass  emergency does not shorten the yellow interval
+  pass  emergency does not act before minimum green
+  pass  emergency on the served approach holds the green
+  pass  stale detectors switch the mode to the fixed fallback
+  pass  the fixed fallback ignores the controller
+  pass  the fixed fallback is counted as an activation
+  pass  invalid controller output switches to the actuated fallback
+  pass  the actuated fallback names itself in the reason
+  pass  a pedestrian call inserts the walk interval
+  pass  the walk interval runs its full length
+  pass  pedestrian clearance follows the walk interval
+  pass  pedestrian clearance is at least the computed clearance time
+  pass  no pedestrian call means no walk interval
+  pass  the east-west green is still served
+  pass  controller decision availability follows sensor health False
+  pass  controller decision availability follows sensor health True
+================================================================
+30 passed, 0 failed

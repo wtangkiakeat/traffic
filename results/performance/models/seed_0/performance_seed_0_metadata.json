@@ -1,0 +1,342 @@
+{
+  "status": "complete",
+  "learner_seed": 0,
+  "feature_schema": "phase_relative_v1",
+  "dataset": "results/performance/dataset.npz",
+  "dataset_sha256": "222f05034da8a898e17aefbda0916cd4a9c5c1e999664dfe952ce28ae788847e",
+  "dataset_config": {
+    "reward": "delay",
+    "gamma": 0.995,
+    "alpha": 2.0,
+    "margin": 1.0,
+    "beta": 0.25,
+    "training_route_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "transitions": 25796,
+    "dataset_sha256": "222f05034da8a898e17aefbda0916cd4a9c5c1e999664dfe952ce28ae788847e",
+    "feature_schema": "phase_relative_v1",
+    "input_sha256": {
+      "src/metrics.py": "72608c0f1929626784a92c2c1ebf8077c0a97fd8c3705e23fb4979a58fdfe38e",
+      "src/performance_env.py": "48566fa273b858847010f991a092ef4c60e524427f6ab7f4b33d1268ca2d41cb",
+      "src/observation.py": "fd0fcd80624fcb6fdaeae6cd2b3f71803d69c8d99d90e5e045c643be1fc8e1ae",
+      "src/m7_analysis.py": "93fe78fd985c13d3a12cb2fe0486891e92d5f9bc304d3d0bdf09b2298282165d",
+      "src/performance_features.py": "4d65142edd3d42a6ffd28a5d96c5567cb4bae2a26a841ae4b3711605b7014d6e",
+      "src/config.py": "f8c66cee98e2053cd1823de2966443d8a5cc59a0f1def678fcd654e58a731618",
+      "src/env.py": "ec496ab9d4e8aebe77d537a75c060c6dc9683d333600636b4cc5a78c421d10c8",
+      "src/supervisor.py": "a38ecdd2713a5310556ea5a723f191a51d983548f36855f143f4fc9a1d7932b9",
+      "src/adapter.py": "66d41d21c2a067b2e252f47bb68470b224fac7a5450f71f98f4b76af2a7f327a",
+      "src/training_artifacts.py": "8ae52d049a68264b32c8674f000e6bae24a6a8d4b4eb040ea39e09072c24ab83",
+      "src/features.py": "6a0c855a202d25053dd5cfe81709637feaa8f634e540919995e85b442978708c",
+      "src/phases.py": "ed9445a307873bc50907bbe84595bb7c587047daa57e95adc67f8c9edf20f575",
+      "src/controllers/dqn_policy.py": "947bd7df915cdf8b773274b38e3aa8cd506e43ea32edf9a4225b8d2e96ee4683",
+      "src/controllers/max_pressure.py": "6e6442efbbedd948224fda589e0c5e2784cb4cad0b955ac4f19ca6c3e799f633",
+      "src/controllers/actuated.py": "faa4a965e56508ab56bce3976524b7a80880f56a402946bfd416feb507c5ea01",
+      "src/controllers/fixed_time.py": "4e9178006a57b70c53561adf056f98c9b84249784d7ad37251f02d1226a02272",
+      "scripts/improve_dqn.py": "d02f9068e629507bc6d06e698d48ecb629889627e450b84499deb18ef0d5f9a4",
+      "scripts/make_routes.py": "1e50c0f10aeca6f17b85dee1d232eed9085290955db49b2d0bbe41bbdcbb1df8",
+      "scenarios/net/intersection.net.xml": "8356bbc041f1330f2eb5cd78b3609ee6e4e6218994d2d3b1361c57576155fb3d",
+      "scenarios/net/intersection.add.xml": "b54b0b3bd60cf03a344742502568eb388382331c7b8397ffa250e929a71e9932",
+      "scenarios/routes/balanced.seed001.rou.xml": "2e4b65f0d59b3e4161fcee6c4e064f15fac6826f9fba46f3b2f0ca5b0af0fe2e",
+      "scenarios/routes/balanced.seed002.rou.xml": "7ed1db5d57f47d3a6cf42be469bcaf6005ac70c2a8500ae8700dc087cd389e5c",
+      "scenarios/routes/balanced.seed003.rou.xml": "3661e4fe0e7f8deca4ae863bf215279f46e2dd6b5f50058247ec0bf36072724d",
+      "scenarios/routes/balanced.seed004.rou.xml": "3a9722cba87c92351b9f13f2de226a6854190be453d1ba15cd64ffa7cb42b2c0",
+      "scenarios/routes/balanced.seed005.rou.xml": "d15507155455b5d186b71105e372ab38ca8c0747e9a5dfbe660062cbfca105f6",
+      "scenarios/routes/heavy.seed001.rou.xml": "5cef658d3ef7aa42ff6bdc5eb5a81bee59f210d824fa1ae9789ef5b629110f93",
+      "scenarios/routes/heavy.seed002.rou.xml": "c6edf4a4de0c0d1716d47263ca5a4580b92116564e7224f61a89877859abb272",
+      "scenarios/routes/heavy.seed003.rou.xml": "8cd8e1169957fc57e776a4a8ba2e66f258096875225b047c6ba6a42305b154ed",
+      "scenarios/routes/heavy.seed004.rou.xml": "0611a2d72c7d3c49f564dd7fa4750aef801a5bff63fe43e8922f0fcb29665306",
+      "scenarios/routes/heavy.seed005.rou.xml": "9d52dd5de10988aa9ee94145e69f850650362bef2600505c018112ad3071b119",
+      "scenarios/routes/side_road.seed001.rou.xml": "7e77b99d017d95a7ba922217dafcf2abff0cd483c23ef5f48e090c7b97ba6fbe",
+      "scenarios/routes/side_road.seed002.rou.xml": "7c02463a792dbe27b572542ed3ab2b2b47b5ce15c5752827fa7918c45560b6bb",
+      "scenarios/routes/side_road.seed003.rou.xml": "a8adb92ff0aad2d225eb46cc797bd1af786254cea3deccc514fae8e3d7bb2ed7",
+      "scenarios/routes/side_road.seed004.rou.xml": "aff6cb352b47d3e1a46296b3de6eb5d669c60f348eebacd4c4468ad41cbf7a37",
+      "scenarios/routes/side_road.seed005.rou.xml": "a8d670d424254081af4af1cb311e6d81470bef41ba1e740406e0b58f06b5196c",
+      "scenarios/routes/uneven.seed001.rou.xml": "3dbeb6b99c4ea8d32eed1f1ff993bfd048d2e5724dac2d860411cb6125b5ab63",
+      "scenarios/routes/uneven.seed002.rou.xml": "6f83521981e1a93dc45163ccd0180e49084d96a3160cc164ed63456c59bfec90",
+      "scenarios/routes/uneven.seed003.rou.xml": "e8131c81724a3fe53ba97ff9428a90d21cf8201a8ef4a616c192d667c8d96f9d",
+      "scenarios/routes/uneven.seed004.rou.xml": "72f9f4e9ac80ad7f2e32af6fb60918f98edf61e18d0c62ddf7d59cba803ed0ff",
+      "scenarios/routes/uneven.seed005.rou.xml": "45949d59ddb894577cc0abf82fd48cc0010534b9b4b94d822299f45f5c607dfc"
+    }
+  },
+  "training_route_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "validation_route_seeds": [
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "steps": 10000,
+  "learning_rate": 2e-05,
+  "gamma_per_second": 0.995,
+  "reward": "delay",
+  "warmstart": true,
+  "gap_scale": 20.0,
+  "initial_teacher_agreement": 1.0,
+  "actual_timesteps": 10000,
+  "gradient_updates": 2500,
+  "parameter_delta_l2": 0.08049976080656052,
+  "final_teacher_agreement": 0.9994185144983718,
+  "changed_actions": 0.0005814855016281594,
+  "training_pairs": [
+    [
+      "balanced",
+      1
+    ],
+    [
+      "balanced",
+      2
+    ],
+    [
+      "balanced",
+      3
+    ],
+    [
+      "heavy",
+      1
+    ],
+    [
+      "heavy",
+      2
+    ],
+    [
+      "side_road",
+      1
+    ],
+    [
+      "side_road",
+      2
+    ],
+    [
+      "uneven",
+      1
+    ],
+    [
+      "uneven",
+      2
+    ]
+  ],
+  "hyperparameters": {
+    "net_arch": [],
+    "train_freq": 4,
+    "batch_size": 128
+  },
+  "source_hashes": {
+    "/Users/sengyee/wilson_traffic_prototype/traffic/scripts/improve_dqn.py": "d02f9068e629507bc6d06e698d48ecb629889627e450b84499deb18ef0d5f9a4",
+    "src/adapter.py": "66d41d21c2a067b2e252f47bb68470b224fac7a5450f71f98f4b76af2a7f327a",
+    "src/config.py": "f8c66cee98e2053cd1823de2966443d8a5cc59a0f1def678fcd654e58a731618",
+    "src/controllers/actuated.py": "faa4a965e56508ab56bce3976524b7a80880f56a402946bfd416feb507c5ea01",
+    "src/controllers/dqn_policy.py": "947bd7df915cdf8b773274b38e3aa8cd506e43ea32edf9a4225b8d2e96ee4683",
+    "src/controllers/fixed_time.py": "4e9178006a57b70c53561adf056f98c9b84249784d7ad37251f02d1226a02272",
+    "src/controllers/max_pressure.py": "6e6442efbbedd948224fda589e0c5e2784cb4cad0b955ac4f19ca6c3e799f633",
+    "src/env.py": "ec496ab9d4e8aebe77d537a75c060c6dc9683d333600636b4cc5a78c421d10c8",
+    "src/features.py": "6a0c855a202d25053dd5cfe81709637feaa8f634e540919995e85b442978708c",
+    "src/m7_analysis.py": "93fe78fd985c13d3a12cb2fe0486891e92d5f9bc304d3d0bdf09b2298282165d",
+    "src/metrics.py": "72608c0f1929626784a92c2c1ebf8077c0a97fd8c3705e23fb4979a58fdfe38e",
+    "src/observation.py": "fd0fcd80624fcb6fdaeae6cd2b3f71803d69c8d99d90e5e045c643be1fc8e1ae",
+    "src/performance_env.py": "48566fa273b858847010f991a092ef4c60e524427f6ab7f4b33d1268ca2d41cb",
+    "src/performance_features.py": "4d65142edd3d42a6ffd28a5d96c5567cb4bae2a26a841ae4b3711605b7014d6e",
+    "src/phases.py": "ed9445a307873bc50907bbe84595bb7c587047daa57e95adc67f8c9edf20f575",
+    "src/supervisor.py": "a38ecdd2713a5310556ea5a723f191a51d983548f36855f143f4fc9a1d7932b9",
+    "src/training_artifacts.py": "8ae52d049a68264b32c8674f000e6bae24a6a8d4b4eb040ea39e09072c24ab83"
+  },
+  "requested_timesteps": 10000,
+  "configured_route_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "configured_scenarios": [
+    "balanced",
+    "heavy",
+    "side_road",
+    "uneven"
+  ],
+  "started_pairs": [
+    {
+      "scenario": "balanced",
+      "seed": 1
+    },
+    {
+      "scenario": "balanced",
+      "seed": 2
+    },
+    {
+      "scenario": "balanced",
+      "seed": 3
+    },
+    {
+      "scenario": "heavy",
+      "seed": 1
+    },
+    {
+      "scenario": "heavy",
+      "seed": 2
+    },
+    {
+      "scenario": "side_road",
+      "seed": 1
+    },
+    {
+      "scenario": "side_road",
+      "seed": 2
+    },
+    {
+      "scenario": "uneven",
+      "seed": 1
+    },
+    {
+      "scenario": "uneven",
+      "seed": 2
+    }
+  ],
+  "episodes_completed": 8,
+  "agent_overrides": 0,
+  "input_sha256": {
+    "src/metrics.py": "72608c0f1929626784a92c2c1ebf8077c0a97fd8c3705e23fb4979a58fdfe38e",
+    "src/performance_env.py": "48566fa273b858847010f991a092ef4c60e524427f6ab7f4b33d1268ca2d41cb",
+    "src/observation.py": "fd0fcd80624fcb6fdaeae6cd2b3f71803d69c8d99d90e5e045c643be1fc8e1ae",
+    "src/m7_analysis.py": "93fe78fd985c13d3a12cb2fe0486891e92d5f9bc304d3d0bdf09b2298282165d",
+    "src/performance_features.py": "4d65142edd3d42a6ffd28a5d96c5567cb4bae2a26a841ae4b3711605b7014d6e",
+    "src/config.py": "f8c66cee98e2053cd1823de2966443d8a5cc59a0f1def678fcd654e58a731618",
+    "src/env.py": "ec496ab9d4e8aebe77d537a75c060c6dc9683d333600636b4cc5a78c421d10c8",
+    "src/supervisor.py": "a38ecdd2713a5310556ea5a723f191a51d983548f36855f143f4fc9a1d7932b9",
+    "src/adapter.py": "66d41d21c2a067b2e252f47bb68470b224fac7a5450f71f98f4b76af2a7f327a",
+    "src/training_artifacts.py": "8ae52d049a68264b32c8674f000e6bae24a6a8d4b4eb040ea39e09072c24ab83",
+    "src/features.py": "6a0c855a202d25053dd5cfe81709637feaa8f634e540919995e85b442978708c",
+    "src/phases.py": "ed9445a307873bc50907bbe84595bb7c587047daa57e95adc67f8c9edf20f575",
+    "src/controllers/dqn_policy.py": "947bd7df915cdf8b773274b38e3aa8cd506e43ea32edf9a4225b8d2e96ee4683",
+    "src/controllers/max_pressure.py": "6e6442efbbedd948224fda589e0c5e2784cb4cad0b955ac4f19ca6c3e799f633",
+    "src/controllers/actuated.py": "faa4a965e56508ab56bce3976524b7a80880f56a402946bfd416feb507c5ea01",
+    "src/controllers/fixed_time.py": "4e9178006a57b70c53561adf056f98c9b84249784d7ad37251f02d1226a02272",
+    "scripts/improve_dqn.py": "d02f9068e629507bc6d06e698d48ecb629889627e450b84499deb18ef0d5f9a4",
+    "scripts/train_dqn.py": "2f35c9a2033020c446be9b9b37468812c7c6a3f1f1385bbdc9316e2c97f475ef",
+    "results/performance/dataset.npz": "222f05034da8a898e17aefbda0916cd4a9c5c1e999664dfe952ce28ae788847e",
+    "results/performance/dataset.json": "2617f97f31c616203dd30089bb40d9ed5182545fda361467459cf851930c9bb0",
+    "scenarios/net/intersection.net.xml": "8356bbc041f1330f2eb5cd78b3609ee6e4e6218994d2d3b1361c57576155fb3d",
+    "scenarios/net/intersection.add.xml": "b54b0b3bd60cf03a344742502568eb388382331c7b8397ffa250e929a71e9932",
+    "scripts/make_routes.py": "1e50c0f10aeca6f17b85dee1d232eed9085290955db49b2d0bbe41bbdcbb1df8",
+    "PERFORMANCE_PROTOCOL.json": "ceaec6729a83d68922119bcf84f4c94fa5aef294e3b102f6f98552bb9a201790",
+    "scenarios/routes/balanced.seed001.rou.xml": "2e4b65f0d59b3e4161fcee6c4e064f15fac6826f9fba46f3b2f0ca5b0af0fe2e",
+    "scenarios/routes/balanced.seed002.rou.xml": "7ed1db5d57f47d3a6cf42be469bcaf6005ac70c2a8500ae8700dc087cd389e5c",
+    "scenarios/routes/balanced.seed003.rou.xml": "3661e4fe0e7f8deca4ae863bf215279f46e2dd6b5f50058247ec0bf36072724d",
+    "scenarios/routes/balanced.seed004.rou.xml": "3a9722cba87c92351b9f13f2de226a6854190be453d1ba15cd64ffa7cb42b2c0",
+    "scenarios/routes/balanced.seed005.rou.xml": "d15507155455b5d186b71105e372ab38ca8c0747e9a5dfbe660062cbfca105f6",
+    "scenarios/routes/balanced.seed006.rou.xml": "526b2a887989b4735407464abc8d6db3454f89d7876ebc8cdb2eb60b86305de2",
+    "scenarios/routes/balanced.seed007.rou.xml": "8f4a9a42f166aa4ae8d4086a8ccc5c2b7ba64f5ae0880ccf5df8f0a7c6d71cb1",
+    "scenarios/routes/balanced.seed008.rou.xml": "24a144d4eb12c1e6e74b180a57ad30174756445cec8633948182004c6832362c",
+    "scenarios/routes/balanced.seed009.rou.xml": "d512dcf4b3ac636fccb6ea34daa687f2d68ca8d1a8b92ac1c5f7d34c60813eaa",
+    "scenarios/routes/balanced.seed010.rou.xml": "88f4d8f33d7cc036fabafe89f146177bf69c2c41a1e6ca721b58c3ab06f577af",
+    "scenarios/routes/balanced.seed011.rou.xml": "84277cfa00bd131637af5e7fcbfc3d434c66b1c1e9d20ffbb7941ffa22263934",
+    "scenarios/routes/balanced.seed012.rou.xml": "34c6e959006c5cb4a1f2ad9b299cbc6b274862062e70ab57442579b8be6b33e5",
+    "scenarios/routes/balanced.seed013.rou.xml": "731e6aebd0bdb29efe013efaf2719bb17dcb64a5bbe40858bafe9eaf06c4514d",
+    "scenarios/routes/balanced.seed014.rou.xml": "f7be76957d94d9d176ac16a93c61c1c98c8eaf4f6b0d90c5341104ff21732d21",
+    "scenarios/routes/balanced.seed015.rou.xml": "21a7fe43e42e7f59393fca247e21b72fd8897eed45658a57f58baf4aba1d9fef",
+    "scenarios/routes/heavy.seed001.rou.xml": "5cef658d3ef7aa42ff6bdc5eb5a81bee59f210d824fa1ae9789ef5b629110f93",
+    "scenarios/routes/heavy.seed002.rou.xml": "c6edf4a4de0c0d1716d47263ca5a4580b92116564e7224f61a89877859abb272",
+    "scenarios/routes/heavy.seed003.rou.xml": "8cd8e1169957fc57e776a4a8ba2e66f258096875225b047c6ba6a42305b154ed",
+    "scenarios/routes/heavy.seed004.rou.xml": "0611a2d72c7d3c49f564dd7fa4750aef801a5bff63fe43e8922f0fcb29665306",
+    "scenarios/routes/heavy.seed005.rou.xml": "9d52dd5de10988aa9ee94145e69f850650362bef2600505c018112ad3071b119",
+    "scenarios/routes/heavy.seed006.rou.xml": "a5fc07e368e2e7302e5001c4f04ee8c3c0483b6554140ef68f2a383c77200d92",
+    "scenarios/routes/heavy.seed007.rou.xml": "5e62ea98aeed69f9c1e01a25c1ff7c1932a6bc7a3dd1e64b4bef580ff843e204",
+    "scenarios/routes/heavy.seed008.rou.xml": "590c53fb1ffd49e50ec881db39a33f59f77986a68b0ed05e3b0c4ba757a233ae",
+    "scenarios/routes/heavy.seed009.rou.xml": "aece5a8ccd494f794ddcbcef7bb4f0ab0236cd2f21813c16ffd1380a4b2e724e",
+    "scenarios/routes/heavy.seed010.rou.xml": "250e0b0a6406302cfb5db25208f0f16305ee9e02f8a57b8a3a39366b4b7e763c",
+    "scenarios/routes/heavy.seed011.rou.xml": "646a44f425a3d4985f94a9db4bdc50385cb09c2545c2b1060c99d02eb08cc8ab",
+    "scenarios/routes/heavy.seed012.rou.xml": "ab8ebc88795b4150d49d162453da33d632f002eb809b0957259a2b80b1fe0636",
+    "scenarios/routes/heavy.seed013.rou.xml": "317c4b545bbc8371f88785353c33866ad8ed353fe4e769dde9e0cd9e44f19e3b",
+    "scenarios/routes/heavy.seed014.rou.xml": "9c43f97f156af0b8bd6bf25b75eb65f6cecfc3a92008f6013ccd52815462e97c",
+    "scenarios/routes/heavy.seed015.rou.xml": "e163b2023dbbff44a73f98a587d703838aa7a3abfa3344b7aa6b741c73e3e6ab",
+    "scenarios/routes/side_road.seed001.rou.xml": "7e77b99d017d95a7ba922217dafcf2abff0cd483c23ef5f48e090c7b97ba6fbe",
+    "scenarios/routes/side_road.seed002.rou.xml": "7c02463a792dbe27b572542ed3ab2b2b47b5ce15c5752827fa7918c45560b6bb",
+    "scenarios/routes/side_road.seed003.rou.xml": "a8adb92ff0aad2d225eb46cc797bd1af786254cea3deccc514fae8e3d7bb2ed7",
+    "scenarios/routes/side_road.seed004.rou.xml": "aff6cb352b47d3e1a46296b3de6eb5d669c60f348eebacd4c4468ad41cbf7a37",
+    "scenarios/routes/side_road.seed005.rou.xml": "a8d670d424254081af4af1cb311e6d81470bef41ba1e740406e0b58f06b5196c",
+    "scenarios/routes/side_road.seed006.rou.xml": "840dff9b3308fb3af0cd1aff03795a094caf8f5f4acdcbcc96764e3c62fce2dd",
+    "scenarios/routes/side_road.seed007.rou.xml": "86aad059ee4f2ce8e195e9b9256cbd66b76838a346ea44b5e4c98925a6acd5d6",
+    "scenarios/routes/side_road.seed008.rou.xml": "a411cbc31aae9bc11296651fa7a8dc1c3c5ab52d043c444782b58a8b88ff9999",
+    "scenarios/routes/side_road.seed009.rou.xml": "bcf6aa4fbdc938ee1cf5bfa615a0e6f68f4b9667472dbade7f62bbdb28357e0f",
+    "scenarios/routes/side_road.seed010.rou.xml": "080a389206beed5bc30c1eaddf6f1969b34c8aa99c69c446feb1e81ff23ff5e9",
+    "scenarios/routes/side_road.seed011.rou.xml": "a33a7b0b32b92fd3744aa2f3a2a03b7ebd47840b87af7cc6e0db70de78226251",
+    "scenarios/routes/side_road.seed012.rou.xml": "b4a02101487f872f46ca3b8bc092d2530bbc7b2e6d1145a3aae623efa7e16de0",
+    "scenarios/routes/side_road.seed013.rou.xml": "4b40a77132b4d8f7d3636f28a359e55191c2ad797ea959ab02f506fa09104640",
+    "scenarios/routes/side_road.seed014.rou.xml": "9152a01b3a7e4f86ee6f5d85853ecf59762c8de6b64a76356057e883ebc39c5f",
+    "scenarios/routes/side_road.seed015.rou.xml": "4ab6690086134d3d98257d39f8ed5555b81983679e6904e49dd2535a61511866",
+    "scenarios/routes/uneven.seed001.rou.xml": "3dbeb6b99c4ea8d32eed1f1ff993bfd048d2e5724dac2d860411cb6125b5ab63",
+    "scenarios/routes/uneven.seed002.rou.xml": "6f83521981e1a93dc45163ccd0180e49084d96a3160cc164ed63456c59bfec90",
+    "scenarios/routes/uneven.seed003.rou.xml": "e8131c81724a3fe53ba97ff9428a90d21cf8201a8ef4a616c192d667c8d96f9d",
+    "scenarios/routes/uneven.seed004.rou.xml": "72f9f4e9ac80ad7f2e32af6fb60918f98edf61e18d0c62ddf7d59cba803ed0ff",
+    "scenarios/routes/uneven.seed005.rou.xml": "45949d59ddb894577cc0abf82fd48cc0010534b9b4b94d822299f45f5c607dfc",
+    "scenarios/routes/uneven.seed006.rou.xml": "5c466accf666983d238617044d96e353937ced64bb318ca13f53f78bd2244e18",
+    "scenarios/routes/uneven.seed007.rou.xml": "d1a9d53dbe88ef2c2b4e4559299ddf790e428cdf0c8918bcf06e8c4ee1b394a2",
+    "scenarios/routes/uneven.seed008.rou.xml": "4a1c1a8267b408fffbaec960f8630466fb209a40a17d5e84778c9293ea186885",
+    "scenarios/routes/uneven.seed009.rou.xml": "85ce1e5542ac10d36c51f1a65172b1c345a5c8d50e5681900c052bee54bf2218",
+    "scenarios/routes/uneven.seed010.rou.xml": "f38aec485ff85c9fa3f9172f04248210dcb8e1664b19de0ac9ddc6854b6e2e5f",
+    "scenarios/routes/uneven.seed011.rou.xml": "6483fa13859aa2eaaf50a9fe564b26c2ea0cc7ef2136d341e66c87ebeac43030",
+    "scenarios/routes/uneven.seed012.rou.xml": "b12ce95392c7cd3b0b06a6b38d9240aaa9bf574f43271f8476928b4b6fdc79d5",
+    "scenarios/routes/uneven.seed013.rou.xml": "3e0bb376e8e93c881e69e7b28bf103e5cea09c3a34d0004d8b7cb48fae25ac0e",
+    "scenarios/routes/uneven.seed014.rou.xml": "8bfcb876f9ada9f9033e369ced37d2d2f5027419ef60f000c7aef13829439ca4",
+    "scenarios/routes/uneven.seed015.rou.xml": "817de0d095932471a529942afa716b26b4926f20587534f2a264bb9d4fbebaa6"
+  },
+  "training_log_sha256": "1c4507ac7c841766feadedebb42c2db8676941706177729ed8e0d340eb940007",
+  "feature_names": [
+    "queue_current",
+    "queue_opposing",
+    "moving_current",
+    "moving_opposing",
+    "wait_current",
+    "wait_opposing",
+    "phase_is_ns",
+    "phase_is_ew",
+    "elapsed_norm",
+    "remaining_time_norm",
+    "ped_request",
+    "ped_wait_norm",
+    "sensors_healthy"
+  ],
+  "reward_spec": "per-second discounted delay cost /20; log terms are undiscounted diagnostics",
+  "versions": {
+    "eclipse-sumo": "1.28.0",
+    "libsumo": "1.28.0",
+    "traci": "1.28.0",
+    "stable-baselines3": "2.9.2",
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "gymnasium": "1.4.0"
+  },
+  "policy_sha256": "e2d66b3cc82db440b42c16d8114e1a5d68721043a34fd170a30e75c329957452",
+  "clone_path": "results/performance/models/seed_0/performance_seed_0_policy_clone.zip"
+}

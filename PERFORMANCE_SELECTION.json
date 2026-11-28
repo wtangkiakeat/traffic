@@ -1,0 +1,55 @@
+{
+  "final_seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320
+  ],
+  "policies": {
+    "0": {
+      "path": "results/performance/models/seed_0/performance_seed_0_policy.zip",
+      "sha256": "e2d66b3cc82db440b42c16d8114e1a5d68721043a34fd170a30e75c329957452"
+    },
+    "1": {
+      "path": "results/performance/models/seed_1/performance_seed_1_policy.zip",
+      "sha256": "3c63e4dd02fd4b0232f71843de1bb546982e6f570fe98896c3fc9f612bf21b8e"
+    },
+    "2": {
+      "path": "results/performance/models/seed_2/performance_seed_2_policy.zip",
+      "sha256": "c14d210126636b5c5126e5628458ab6c5cc71b604277d9f3e32434cd3c437200"
+    }
+  },
+  "protocol_sha256": "ceaec6729a83d68922119bcf84f4c94fa5aef294e3b102f6f98552bb9a201790",
+  "selection_artifacts_sha256": {
+    "results/performance/dataset.json": "2617f97f31c616203dd30089bb40d9ed5182545fda361467459cf851930c9bb0",
+    "results/performance/dataset.npz": "222f05034da8a898e17aefbda0916cd4a9c5c1e999664dfe952ce28ae788847e",
+    "results/performance/validation/baseline.csv": "148d4ecb46b6ef8414d6e21d3f54c3bd69df8450b086fadba9ee6917e54a0213",
+    "results/performance/validation/learner_0.csv": "84ab1c6e59c2abb0338a4cfe4363c035e633b27723c427168e37a8c876a18bc3",
+    "results/performance/validation/learner_1.csv": "4154fbdd146f9d4e929daca1ccba135a8b5692d5b77682e453ac44ac3a2b0cd8",
+    "results/performance/validation/learner_2.csv": "c089de790799098f78321f0f75adbf74cb39fcdf53e6f4943841db9f861887dd",
+    "results/performance/validation/summary.json": "3587533f3523308e66ecbe494173cce9027495868153434f97810202df885a9d"
+  },
+  "source_sha256": "e659e40a0816c831918dd8787c08a83f92628640478b8b0d65fba73522449641",
+  "target": {
+    "max_per_scenario_relative_delay_regression": 0.02,
+    "mean_time_loss_relative_improvement_min": 0.05,
+    "paired_95_percent_upper_delta_below_zero": true
+  },
+  "training_steps": 10000
+}

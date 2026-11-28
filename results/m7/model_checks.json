@@ -1,0 +1,42 @@
+{
+  "seed_0": {
+    "finite_parameters": true,
+    "policy_sha256": "364ccb87e811521358aacae077452eb7ba8254c5ce6c2192b6771b60c5ffa2b8",
+    "decisions": 100000,
+    "episodes": 80,
+    "gradient_updates": 24500,
+    "agent_overrides": 0
+  },
+  "seed_1": {
+    "finite_parameters": true,
+    "policy_sha256": "7cc52c82a86d60c9cd5535be215f1e7dd6d2a1196574932c3b11a9021babc2d6",
+    "decisions": 100000,
+    "episodes": 80,
+    "gradient_updates": 24500,
+    "agent_overrides": 0
+  },
+  "seed_2": {
+    "finite_parameters": true,
+    "policy_sha256": "bc4f31b163ca9725477b78739215d346055da4228ec4a310f175072b6fd0ede3",
+    "decisions": 100000,
+    "episodes": 82,
+    "gradient_updates": 24500,
+    "agent_overrides": 0
+  },
+  "seed_3": {
+    "finite_parameters": true,
+    "policy_sha256": "2989fa40c26159be77ca614bcdcd7fda6b7014c36613a8c161d6d4ec73511ca9",
+    "decisions": 100000,
+    "episodes": 81,
+    "gradient_updates": 24500,
+    "agent_overrides": 0
+  },
+  "seed_4": {
+    "finite_parameters": true,
+    "policy_sha256": "5f64d4a8273ebd127edad24e5de4b6bb1284e86544b240a145d5e1a42589e12c",
+    "decisions": 100000,
+    "episodes": 79,
+    "gradient_updates": 24500,
+    "agent_overrides": 0
+  }
+}

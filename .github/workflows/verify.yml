@@ -1,0 +1,34 @@
+name: Verify traffic control
+on: [push, pull_request]
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install simulator and learning dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements-rl.txt
+      - name: Run behavioral checks
+        run: |
+          source scripts/env.sh
+          for test in tests/test_*.py; do
+            python "$test"
+          done
+      - name: Train and verify the M7 smoke study
+        run: |
+          source scripts/env.sh
+          export MPLCONFIGDIR="$PWD/scratch/matplotlib"
+          python scripts/run_m7.py --smoke --out-dir scratch/ci_m7 --jobs 2
+          python scripts/run_m7.py --verify-only --out-dir scratch/ci_m7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulation-evidence
+          path: |
+            scratch/ci_m7
